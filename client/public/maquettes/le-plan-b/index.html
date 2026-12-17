@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<base href="/maquettes/le-plan-b/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Le Plan B · Brasserie fait maison à Douvres-la-Délivrande</title>
+<meta name="description" content="Le Plan B, brasserie à Douvres-la-Délivrande : cuisine fraîche, locale et faite maison dans une maison en pierre de Caen. Formule du midi dès 13,50 €, terrasse, 11 route de Caen. Réservation au 02 31 97 76 79.">
+<link rel="icon" href="./assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ink:#0B120F; --ink-2:#111B17; --green:#1D372E; --green-2:#264639; --green-3:#3E6152;
+  --cream:#F4EEE3; --paper:#FBF8F2; --stone:#D8C49C; --stone-2:#B9A67F;
+  --cognac:#B8662A; --mustard:#E7B23C; --chalk:#ECEAE2;
+  --serif:'Bodoni Moda',Didot,'Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --hand:'Caveat','Comic Sans MS',cursive;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --max:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--ink);color:var(--cream);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--mustard);color:var(--ink)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.serif{font-family:var(--serif)}
+.it{font-style:italic}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,104px);line-height:.95;letter-spacing:-.02em}
+h2 em{font-style:italic;font-weight:400}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* ---------- Rideau d'ouverture ---------- */
+.curtain{position:fixed;inset:0;z-index:200;background:var(--green);display:grid;place-items:center;transition:transform 1s var(--ease) .1s}
+.curtain img{width:clamp(120px,18vw,180px);animation:pop 1s var(--ease) both}
+.curtain p{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.curtain.out{transform:translateY(-100%)}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-40deg)}to{opacity:1;transform:none}}
+
+/* ---------- Navigation ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,18,15,.78);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-color:rgba(244,238,227,.08)}
+.nav .wrap{display:flex;align-items:center;gap:28px;min-height:78px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:22px}
+.brand img{width:44px;height:44px}
+.links{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.links a{position:relative;opacity:.8;transition:opacity .2s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--mustard);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.links a:hover{opacity:1}.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:7px 12px;border-radius:99px;border:1px solid rgba(244,238,227,.16);white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:#8a8f8a}
+.status.open i{background:#7BD88F;box-shadow:0 0 0 0 rgba(123,216,143,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(123,216,143,0)}100%{box-shadow:0 0 0 0 rgba(123,216,143,0)}}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:600;font-size:15px;transition:transform .25s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--mustard);color:var(--ink)}
+.btn-gold:hover{background:#f2c457}
+.btn-line{border:1px solid rgba(244,238,227,.35)}
+.btn-line:hover{background:rgba(244,238,227,.08)}
+.btn svg{width:18px;height:18px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,238,227,.2);place-items:center}
+.burger span{display:block;width:18px;height:1.5px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
+.sheet{position:fixed;inset:0;z-index:150;background:var(--green);display:flex;flex-direction:column;justify-content:center;padding:40px;gap:8px;transform:translateY(-100%);transition:transform .6s var(--ease)}
+.sheet.on{transform:none}
+.sheet a{font-family:var(--serif);font-size:44px;line-height:1.2}
+.sheet a:nth-child(even){font-style:italic}
+.sheet .close{position:absolute;top:20px;right:20px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,238,227,.3);font-size:22px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 40px;overflow:hidden;
+  background:radial-gradient(60% 70% at 72% 45%,rgba(38,70,57,.55),transparent 70%),radial-gradient(30% 30% at 12% 8%,rgba(231,178,60,.10),transparent 70%),var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;width:100%}
+.hero h1{font-family:var(--serif);font-weight:500;white-space:nowrap;font-size:clamp(62px,9.6vw,170px);line-height:.88;letter-spacing:-.035em}
+.swap{position:relative;display:inline-block;width:.78em;height:.9em;vertical-align:baseline}
+.swap > span{position:absolute;left:0;bottom:0;transition:transform 1s var(--ease),opacity .8s}
+.swap .a{color:var(--green-3)}
+.swap .b{color:var(--mustard);font-style:italic;transform:translateY(60%) rotate(8deg);opacity:0}
+.swap svg{position:absolute;left:-12%;top:30%;width:130%;height:50%;overflow:visible;pointer-events:none}
+.swap path{fill:none;stroke:var(--mustard);stroke-width:7;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset .7s ease-in}
+.swap.struck path{stroke-dashoffset:0}
+.swap.swapped .a{transform:translateY(-70%) rotate(-10deg);opacity:0}
+.swap.swapped svg{opacity:0;transition:opacity .4s .2s}
+.swap.swapped .b{transform:none;opacity:1}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,36px);line-height:1.2;margin:22px 0 22px;color:var(--stone)}
+.hero .lead{max-width:470px;opacity:.78}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:56px;padding-top:22px;border-top:1px solid rgba(244,238,227,.12);font-size:14px}
+.facts div span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.5;margin-bottom:2px}
+
+.stage{position:relative;aspect-ratio:1;width:min(100%,600px);justify-self:center}
+.ring{position:absolute;inset:-4%;animation:spin 50s linear infinite reverse}
+.ring text{font-family:var(--mono);font-size:13.2px;letter-spacing:.34em;fill:var(--stone);opacity:.75}
+.plate{position:absolute;inset:1%}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:lighten;
+  -webkit-mask-image:radial-gradient(circle,#000 58%,transparent 70.5%);mask-image:radial-gradient(circle,#000 58%,transparent 70.5%);
+
+  opacity:0;transform:perspective(1300px) rotateY(-110deg) rotateX(22deg) rotateZ(-14deg) scale(.82);transition:transform 1.15s cubic-bezier(.3,.7,.2,1) .32s,opacity .35s .38s}
+.plate img.on{opacity:1;transform:perspective(1300px) rotateY(0) rotateX(0) rotateZ(0) scale(1)}
+.plate img.off{opacity:0;transform:perspective(1300px) rotateY(110deg) rotateX(-22deg) rotateZ(14deg) scale(.82);transition:transform .9s cubic-bezier(.6,0,.8,.4),opacity .3s .5s}
+.spinner{position:absolute;inset:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dish-label{position:absolute;left:0;right:0;bottom:-6%;text-align:center}
+.dish-label strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.2vw,30px)}
+.dish-label small{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.dots button{width:26px;height:3px;border-radius:2px;background:rgba(244,238,227,.2);transition:background .3s,width .3s}
+.dots button.on{background:var(--mustard);width:44px}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.45;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint::after{content:"";width:1px;height:36px;background:linear-gradient(var(--cream),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Bandeau défilant ---------- */
+.marquee{background:var(--mustard);color:var(--green);overflow:hidden;padding:18px 0;transform:rotate(-1.4deg) scale(1.03);margin:-10px 0;position:relative;z-index:3}
+.marquee div{display:flex;width:max-content;animation:slide 36s linear infinite}
+.marquee span{font-family:var(--serif);font-size:clamp(26px,3vw,40px);white-space:nowrap;padding-right:40px}
+.marquee span:nth-child(odd){font-style:italic}
+.marquee b{font-weight:400;padding-right:40px;font-size:.7em;vertical-align:.2em}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- La maison ---------- */
+.maison{background:var(--cream);color:var(--green);padding:clamp(110px,14vw,180px) 0 clamp(90px,10vw,140px);position:relative}
+.maison .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:start}
+.maison h2{margin:22px 0 34px}
+.maison p{color:#33463E;max-width:520px;margin-bottom:18px}
+.maison p.big{font-family:var(--serif);font-size:clamp(22px,2vw,27px);line-height:1.35;color:var(--green)}
+.frame{position:relative;border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -40px rgba(29,55,46,.5)}
+.frame img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.frame-tag{position:absolute;right:-18px;bottom:60px;background:var(--green);color:var(--cream);padding:16px 20px;border-radius:14px;font-size:14px;line-height:1.35;max-width:220px;transform:rotate(3deg);box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.frame-tag b{display:block;font-family:var(--serif);font-size:20px;font-weight:500;font-style:italic}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(70px,9vw,120px);border-top:1px solid rgba(29,55,46,.2)}
+.figures div{padding:28px 22px 0 0;border-right:1px solid rgba(29,55,46,.12);padding-left:22px}
+.figures div:first-child{padding-left:0}.figures div:last-child{border-right:0}
+.figures strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(54px,6vw,88px);line-height:1;letter-spacing:-.03em}
+.figures strong sup{font-size:.4em;vertical-align:1.3em;margin-left:2px;font-style:italic}
+.figures span{font-size:14px;color:#4b5d55;display:block;margin-top:8px;max-width:180px}
+.press{margin-top:42px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:15px;color:#33463E}
+.press q{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--green)}
+.press .src{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border:1px solid rgba(29,55,46,.3);border-radius:99px}
+
+/* ---------- L'ardoise ---------- */
+.ardoise{background:var(--green);padding:clamp(100px,12vw,160px) 0;position:relative;overflow:hidden}
+.ardoise::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;right:-300px;top:-300px;background:radial-gradient(circle,rgba(231,178,60,.13),transparent 60%)}
+.ardoise .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,90px);align-items:center;position:relative}
+.ardoise h2{margin:22px 0 26px}
+.ardoise .lead{opacity:.8;max-width:440px}
+.board{position:relative;background:#1E2321;border-radius:10px;padding:clamp(30px,4vw,54px);box-shadow:inset 0 0 0 14px #7a4f2e,inset 0 0 0 16px #5d3a20,inset 0 0 80px rgba(0,0,0,.6),0 50px 90px -40px rgba(0,0,0,.8);transform:rotate(-1.2deg);color:var(--chalk);font-family:var(--hand)}
+.board::after{content:"";position:absolute;inset:16px;border-radius:4px;pointer-events:none;background:radial-gradient(70% 50% at 30% 20%,rgba(255,255,255,.05),transparent),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.board > *{position:relative;z-index:1}
+.board h3{font-family:var(--hand);font-weight:700;font-size:clamp(40px,4.4vw,58px);line-height:1;text-align:center}
+.board .when{text-align:center;font-size:24px;opacity:.75;margin:4px 0 26px}
+.picks{display:grid;gap:10px}
+.pick{display:flex;align-items:center;gap:16px;font-size:clamp(26px,2.6vw,34px);line-height:1.1;padding:10px 6px;border-radius:8px;transition:background .2s;text-align:left;font-family:var(--hand);color:inherit;width:100%}
+.pick:hover:not([disabled]){background:rgba(255,255,255,.05)}
+.pick .box{flex:none;width:34px;height:34px;border:2.5px solid currentColor;border-radius:6px 9px 5px 8px;position:relative;opacity:.9}
+.pick .box::after{content:"";position:absolute;left:7px;top:-2px;width:12px;height:22px;border:solid var(--mustard);border-width:0 4px 4px 0;transform:rotate(40deg) scale(0);transition:transform .25s var(--ease)}
+.pick[aria-pressed="true"] .box::after{transform:rotate(40deg) scale(1)}
+.pick small{display:block;font-size:.62em;opacity:.6}
+.pick[disabled]{cursor:default}
+.total{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:22px;padding-top:18px;border-top:2px dashed rgba(236,234,226,.35)}
+.total .lbl{font-size:26px;opacity:.8}
+.total .price{font-size:clamp(66px,7vw,96px);font-weight:700;line-height:.8;color:var(--mustard);display:inline-block}
+.total .price.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.14) rotate(-3deg)}}
+.board .note{font-size:21px;opacity:.6;margin-top:14px;text-align:center}
+.sugg{margin-top:44px;padding:24px 26px;border:1px solid rgba(244,238,227,.18);border-radius:18px;max-width:470px}
+.sugg h4{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-bottom:12px}
+.sugg li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(244,238,227,.1)}
+.sugg li:last-child{border:0}
+.sugg li b{font-family:var(--serif);font-weight:500;font-size:19px}
+.sugg li span{font-size:14px;opacity:.65;display:block}
+.sugg li em{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--mustard);white-space:nowrap}
+
+/* ---------- La carte ---------- */
+.carte{background:var(--ink);padding:clamp(100px,12vw,160px) 0;position:relative}
+.carte-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:60px}
+.carte-head p{max-width:380px;opacity:.65;font-size:15px}
+.carte-body{display:grid;grid-template-columns:260px 1fr;gap:clamp(30px,5vw,80px)}
+.tabs{display:flex;flex-direction:column;gap:2px;position:sticky;top:110px;align-self:start}
+.tabs button{display:flex;justify-content:space-between;align-items:baseline;text-align:left;padding:12px 0;font-family:var(--serif);font-size:26px;opacity:.38;transition:opacity .3s,padding .3s var(--ease);border-bottom:1px solid rgba(244,238,227,.07)}
+.tabs button small{font-family:var(--mono);font-size:11px;opacity:.7}
+.tabs button:hover{opacity:.7}
+.tabs button.on{opacity:1;padding-left:14px;font-style:italic;color:var(--mustard)}
+.panel{display:none;animation:fadeup .7s var(--ease)}
+.panel.on{display:block}
+@keyframes fadeup{from{opacity:0;transform:translateY(24px)}}
+.panel h3{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1;margin-bottom:30px}
+.panel h3 em{font-weight:400;color:var(--stone)}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:20px 0;border-bottom:1px solid rgba(244,238,227,.08);position:relative;transition:padding .35s var(--ease)}
+.item .n{font-size:clamp(19px,1.7vw,23px);font-weight:500;display:flex;align-items:center;gap:12px}
+.item .p{font-family:var(--serif);font-size:23px;font-style:italic;color:var(--stone);white-space:nowrap}
+.item .d{grid-column:1/-1;font-size:14.5px;opacity:.55}
+.item[data-img] .n::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--mustard);flex:none}
+.item[data-img]:hover{padding-left:16px}
+.item .thumb{display:none}
+.carte-foot{margin-top:34px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;opacity:.45}
+.floater{position:fixed;left:0;top:0;width:300px;height:300px;pointer-events:none;z-index:60;opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(-30deg);transition:opacity .35s,transform .5s var(--ease)}
+.floater.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+.floater img{width:100%;height:100%;object-fit:cover;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(circle,#000 56%,transparent 70%);mask-image:radial-gradient(circle,#000 56%,transparent 70%)}
+.enfant{margin-top:24px;padding:22px 24px;border-radius:16px;background:var(--ink-2);border:1px solid rgba(244,238,227,.08)}
+.enfant ol{list-style:none;display:grid;gap:10px;counter-reset:s}
+.enfant li{counter-increment:s;display:flex;gap:14px;align-items:baseline}
+.enfant li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--mustard)}
+
+/* ---------- Le passe (carrousel) ---------- */
+.passe{background:var(--ink);position:relative;padding:clamp(100px,12vw,150px) 0 clamp(80px,9vw,120px);overflow:hidden}
+.passe .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:20px}
+.passe .head p{max-width:300px;opacity:.6;font-size:15px}
+.carousel{position:relative;height:clamp(480px,39vw,600px);touch-action:pan-y;user-select:none;outline:none}
+.shot{position:absolute;left:50%;top:0;width:clamp(260px,30vw,430px);margin-left:calc(clamp(260px,30vw,430px) / -2);transition:transform 1s var(--ease),opacity .8s;cursor:pointer;will-change:transform}
+.shot.active{cursor:default}
+.shot .disc{aspect-ratio:1;position:relative}
+.shot .disc img{width:100%;height:100%;object-fit:cover;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 70.5%);mask-image:radial-gradient(circle,#000 58%,transparent 70.5%);transition:transform 1.2s var(--ease)}
+.shot .ticket{opacity:0;transform:translateY(30px) rotate(var(--r,-2deg));transition:opacity .6s .15s,transform .8s var(--ease) .15s}
+.shot.active .ticket{opacity:1;transform:rotate(var(--r,-2deg))}
+.car-ui{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:10px}
+.car-ui .arrow{width:58px;height:58px;border-radius:50%;border:1px solid rgba(244,238,227,.25);display:grid;place-items:center;transition:background .25s,color .25s,transform .25s var(--ease)}
+.car-ui .arrow:hover{background:var(--mustard);color:var(--ink);border-color:var(--mustard);transform:scale(1.06)}
+.car-ui .arrow svg{width:20px;height:20px}
+.car-count{font-family:var(--mono);font-size:13px;letter-spacing:.12em;min-width:150px;text-align:center}
+.car-count b{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:0;color:var(--mustard);margin-right:6px}
+.car-bar{width:150px;height:2px;background:rgba(244,238,227,.14);margin:8px auto 0;overflow:hidden}
+.car-bar i{display:block;height:100%;background:var(--mustard);transform-origin:left;transform:scaleX(0)}
+.car-bar i.run{animation:fill var(--dur,5s) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.ticket{margin:-13% auto 0;width:82%;background:var(--paper);color:#1d1d1b;font-family:var(--mono);font-size:12.5px;padding:16px 18px 22px;position:relative;transform:rotate(var(--r,-2deg));box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(-45deg,transparent 6px,var(--paper) 0) 0 0/12px 8px,linear-gradient(45deg,transparent 6px,var(--paper) 0) 0 0/12px 8px}
+.ticket .row{display:flex;justify-content:space-between;opacity:.6;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px dashed #bbb;padding-bottom:8px;margin-bottom:10px}
+.ticket strong{display:block;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.15}
+.ticket span{display:block;margin-top:4px;color:#555}
+
+/* ---------- Le plan ---------- */
+.plan{background:var(--paper);color:var(--green);padding:clamp(100px,12vw,160px) 0;position:relative;
+  background-image:linear-gradient(rgba(29,55,46,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(29,55,46,.06) 1px,transparent 1px);background-size:32px 32px}
+.plan-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;margin-bottom:50px}
+.plan-head p{max-width:380px;color:#3d5148;font-size:15px}
+.plan-body{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,4vw,56px);align-items:stretch}
+.blueprint{background:var(--paper);border:1px solid rgba(29,55,46,.25);border-radius:6px;padding:14px;position:relative}
+.blueprint svg{width:100%;height:auto;display:block}
+.blueprint text{font-family:var(--mono);fill:var(--green)}
+.zone{cursor:pointer}
+.zone .hit{fill:rgba(231,178,60,0);transition:fill .3s}
+.zone:hover .hit,.zone.on .hit{fill:rgba(231,178,60,.22)}
+.zone .pin{transition:transform .3s var(--ease);transform-box:fill-box;transform-origin:center}
+.zone.on .pin{transform:scale(1.25)}
+.zone:focus{outline:none}.zone:focus-visible .hit{stroke:var(--cognac);stroke-width:3}
+.legend{position:absolute;left:24px;bottom:20px;font-family:var(--mono);font-size:11px;opacity:.6}
+.card{background:var(--green);color:var(--cream);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 80px -40px rgba(29,55,46,.6)}
+.card .ph{aspect-ratio:4/3;position:relative;overflow:hidden}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 1.4s var(--ease)}
+.card .ph img.on{opacity:1;transform:scale(1)}
+.card .tx{padding:26px 28px 30px}
+.card .tx small{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mustard)}
+.card .tx h3{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.05;margin:8px 0 10px}
+.card .tx p{opacity:.78;font-size:15.5px}
+.zone-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.zone-btns button{font-size:13px;padding:7px 13px;border-radius:99px;border:1px solid rgba(244,238,227,.25);transition:background .2s,color .2s}
+.zone-btns button.on{background:var(--cream);color:var(--green)}
+
+/* ---------- Horaires ---------- */
+.infos{background:var(--cream);color:var(--green);padding:0 0 clamp(100px,12vw,150px)}
+.infos .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,70px)}
+.week{border-top:2px solid var(--green)}
+.day{display:grid;grid-template-columns:230px 1fr 1fr;align-items:center;padding:15px 0;border-bottom:1px solid rgba(29,55,46,.15);font-size:16px;position:relative}
+.day b{font-family:var(--serif);font-weight:500;font-size:22px}
+.day.today{background:linear-gradient(90deg,rgba(231,178,60,.28),transparent)}
+.day.today b::after{content:"aujourd'hui";font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-left:10px;padding:3px 7px;background:var(--green);color:var(--cream);border-radius:99px;vertical-align:.4em}
+.slot{display:flex;align-items:center;gap:9px}
+.slot i{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.slot.off{opacity:.38}.slot.off i{background:transparent;border:1.5px solid var(--green)}
+.slot.off span{text-decoration:line-through}
+.access{display:flex;flex-direction:column;gap:22px}
+.access .blk{padding:24px;border-radius:18px;background:var(--paper);border:1px solid rgba(29,55,46,.12)}
+.access .blk small{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.access .blk p{font-family:var(--serif);font-size:26px;line-height:1.2;margin-top:6px}
+.access .blk a.lk{display:inline-flex;gap:8px;align-items:center;margin-top:12px;font-weight:600;font-size:15px;border-bottom:1.5px solid var(--mustard);padding-bottom:2px}
+.hours-note{font-size:13px;opacity:.6;margin-top:14px}
+
+/* ---------- Réserver ---------- */
+.resa{background:var(--green);padding:clamp(100px,12vw,160px) 0 0;position:relative;overflow:hidden}
+.resa .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:start}
+.resa h2{font-size:clamp(50px,7.6vw,118px);margin:22px 0 28px}
+.resa .lead{opacity:.8;max-width:440px}
+.phone{display:inline-block;font-family:var(--serif);font-size:clamp(38px,4.6vw,64px);margin-top:28px;border-bottom:2px solid var(--mustard);line-height:1.1}
+.form{background:var(--cream);color:var(--green);border-radius:26px;padding:clamp(26px,3vw,40px);box-shadow:0 50px 100px -50px rgba(0,0,0,.7)}
+.form h3{font-family:var(--serif);font-weight:500;font-size:32px;margin-bottom:20px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(29,55,46,.08);border-radius:99px;padding:4px;margin-bottom:16px}
+.seg button{padding:11px;border-radius:99px;font-weight:600;transition:background .25s,color .25s;color:var(--green)}
+.seg button.on{background:var(--green);color:var(--cream)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields .full{grid-column:1/-1}
+.form label{display:block;font-size:12px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+.form input,.form select{width:100%;height:52px;border:1px solid rgba(29,55,46,.22);border-radius:14px;background:var(--paper);padding:0 16px;font:inherit;color:var(--green)}
+.form input:focus,.form select:focus{outline:2px solid var(--mustard);outline-offset:1px}
+.stepper{display:flex;align-items:center;justify-content:space-between;height:52px;border:1px solid rgba(29,55,46,.22);border-radius:14px;background:var(--paper);padding:0 6px}
+.stepper button{width:40px;height:40px;border-radius:50%;background:rgba(29,55,46,.08);font-size:20px;color:var(--green)}
+.stepper output{font-family:var(--serif);font-size:24px}
+.form .send{width:100%;justify-content:center;margin-top:18px;background:var(--green);color:var(--cream)}
+.form .send:hover{background:#142a22}
+.form .fine{font-size:12.5px;opacity:.6;margin-top:12px;text-align:center}
+.done{display:none;text-align:center;padding:30px 0}
+.done.on{display:block;animation:fadeup .6s var(--ease)}
+.done .tick{width:74px;height:74px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:0 auto 16px}
+.done h3{margin-bottom:8px}
+.noel{margin-top:40px;display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:18px;background:rgba(0,0,0,.18);max-width:470px}
+.noel .star{font-size:30px;color:var(--mustard);animation:spin 12s linear infinite}
+.noel p{font-size:15px;opacity:.85}
+.noel b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:19px;display:block}
+footer{margin-top:clamp(90px,10vw,140px);border-top:1px solid rgba(244,238,227,.12)}
+.foot{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:40px;padding:50px 0;font-size:14.5px}
+.foot img{width:84px}
+.foot h5{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin-bottom:10px}
+.foot p{opacity:.85}
+.giant{font-family:var(--serif);font-weight:500;font-size:clamp(90px,24vw,380px);line-height:.75;letter-spacing:-.05em;white-space:nowrap;color:rgba(244,238,227,.07);text-align:center;user-select:none;margin-bottom:-.06em}
+.giant em{color:rgba(231,178,60,.22)}
+.legal{position:relative;z-index:1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 0 30px;font-size:12.5px;opacity:.5}
+
+/* ---------- Révélations ---------- */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.split .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.split .w > span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.split.in .w > span{transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1060px){
+  .links{display:none}
+  .burger{display:grid}
+  .nav .status{margin-left:auto}
+}
+@media (max-width:900px){
+  .hero .wrap,.maison .grid,.ardoise .grid,.plan-body,.infos .grid,.resa .grid{grid-template-columns:1fr}
+  .hero{padding-top:110px}
+  .stage{width:min(88vw,460px);margin-top:20px}
+  .facts{margin-top:40px}
+  .scroll-hint{display:none}
+  .figures{grid-template-columns:1fr 1fr}
+  .figures div{border-right:0;padding:24px 0 20px;border-bottom:1px solid rgba(29,55,46,.12)}
+  .figures div:nth-child(odd){padding-right:16px}
+  .frame{max-width:520px}
+  .frame-tag{right:12px}
+  .carte-body{grid-template-columns:1fr}
+  .tabs{position:sticky;top:78px;z-index:5;flex-direction:row;overflow-x:auto;gap:6px;background:var(--ink);padding:10px 0;margin:0 calc(-1 * clamp(20px,4vw,48px));padding-left:clamp(20px,4vw,48px);scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;font-size:18px;padding:8px 16px;border:1px solid rgba(244,238,227,.15);border-radius:99px;opacity:.6}
+  .tabs button small{display:none}
+  .tabs button.on{padding-left:16px;background:var(--mustard);color:var(--ink);border-color:var(--mustard)}
+  .item[data-img]{grid-template-columns:auto 1fr auto}
+  .item .thumb{display:block;width:58px;height:58px;grid-row:span 2;align-self:center}
+  .item .thumb img{width:100%;height:100%;object-fit:cover;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(circle,#000 56%,transparent 70%);mask-image:radial-gradient(circle,#000 56%,transparent 70%)}
+  .item[data-img] .d{grid-column:2/-1}
+  .item[data-img]:hover{padding-left:0}
+  .carousel{height:min(132vw,560px)}
+  .shot{width:68vw;margin-left:-34vw}
+  .car-ui{gap:16px}
+  .passe .head{flex-direction:column;align-items:flex-start}
+  .total{flex-wrap:wrap}
+  .total .lbl{font-size:22px}
+  .plan-head{grid-template-columns:1fr}
+  .legend{display:none}
+  .day{grid-template-columns:96px 1fr 1fr;font-size:14px}
+  .day b{font-size:18px}
+  .day.today b::after{display:none}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .nav .status{display:none}
+  .nav .btn-gold{margin-left:auto;padding:0 18px;min-height:44px}
+  .brand span{display:none}
+  .fields{grid-template-columns:1fr}
+  .board{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.split .w > span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="curtain" id="curtain"><img src="./assets/logo.png" alt=""><p>Douvres-la-Délivrande</p></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><img src="./assets/logo.png" alt="Le Plan B"><span>Le Plan B</span></a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="#maison">La maison</a><a href="#ardoise">L'ardoise</a><a href="#carte">La carte</a><a href="#plan">Le lieu</a><a href="#infos">Horaires</a>
+    </nav>
+    <span class="status" id="status"><i></i><span>…</span></span>
+    <a href="#reserver" class="btn btn-gold">Réserver</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span></button>
+  </div>
+</header>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <button class="close" id="closeSheet" aria-label="Fermer">×</button>
+  <a href="#maison">La maison</a><a href="#ardoise">L'ardoise</a><a href="#carte">La carte</a><a href="#plan">Le lieu</a><a href="#infos">Horaires</a><a href="#reserver">Réserver</a>
+</div>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Brasserie · Douvres-la-Délivrande</span>
+      <h1 style="margin-top:24px" aria-label="Le plan B">Le plan <span class="swap" id="swap" aria-hidden="true"><span class="a">A</span><span class="b">B</span><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M4 30 C 30 22, 55 18, 96 8"/></svg></span></h1>
+      <p class="sub rv d1">Celui qu'on choisit en premier.</p>
+      <p class="lead rv d2">Une cuisine de brasserie fraîche, locale et faite maison, servie dans une maison en pierre de Caen. Midi et soir, route de Caen.</p>
+      <div class="cta rv d3">
+        <a href="#reserver" class="btn btn-gold">Réserver une table <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#carte" class="btn btn-line">Voir la carte</a>
+      </div>
+      <div class="facts rv d3">
+        <div><span>Adresse</span>11 route de Caen</div>
+        <div><span>Téléphone</span><a href="tel:+33231977679">02 31 97 76 79</a></div>
+        <div><span>Formule midi</span>dès 13,50 €</div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <svg class="ring" viewBox="0 0 600 600" aria-hidden="true">
+        <defs><path id="circ" d="M300,300 m-282,0 a282,282 0 1,1 564,0 a282,282 0 1,1 -564,0"/></defs>
+        <text><textPath href="#circ">FAIT MAISON ✦ PRODUITS FRAIS ✦ CUISINE LOCALE ✦ PIERRE DE CAEN ✦ MIDI &amp; SOIR ✦ TERRASSE ✦ </textPath></text>
+      </svg>
+      <div class="plate"><div class="spinner" id="plates"></div></div>
+      <div class="dish-label">
+        <strong id="dishName">&nbsp;</strong>
+        <small id="dishNote">&nbsp;</small>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </div>
+  <span class="scroll-hint">Défiler</span>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Fait maison</span><b>✦</b><span>Produits frais</span><b>✦</b><span>Cuisine locale</span><b>✦</b><span>Formule du midi dès 13,50 €</span><b>✦</b><span>Terrasse aux beaux jours</span><b>✦</b>
+  <span>Fait maison</span><b>✦</b><span>Produits frais</span><b>✦</b><span>Cuisine locale</span><b>✦</b><span>Formule du midi dès 13,50 €</span><b>✦</b><span>Terrasse aux beaux jours</span><b>✦</b>
+</div></div>
+
+<!-- ============ LA MAISON ============ -->
+<section class="maison" id="maison">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="eyebrow rv">La maison</span>
+        <h2 class="split">Une maison de pierre, <em>un nouveau chapitre.</em></h2>
+        <p class="big rv">Après seize ans à la tête de L'Escapade, à Luc-sur-Mer, François Coroller a posé ses couteaux un peu plus dans les terres : à Douvres-la-Délivrande.</p>
+        <p class="rv">Le 26 octobre, il a repris l'ancienne Alouvi pour en faire le Plan B. Les murs en pierre de Caen sont restés, la salle s'est éclaircie : bois blond, banquettes en velours cognac, appliques en laiton et une bibliothèque sous l'escalier.</p>
+        <p class="rv">Dans l'assiette, une brasserie franche et généreuse. Des produits frais, locaux, cuisinés sur place. Le midi, la formule permet de déjeuner en une heure. Le soir, on prend son temps.</p>
+      </div>
+      <div class="rv d1" style="position:relative">
+        <div class="frame"><img src="./assets/devanture.jpg" alt="La façade en pierre de Caen du Plan B, route de Caen" data-parallax></div>
+        <div class="frame-tag"><b>11 route de Caen</b>Volets verts, pierre blonde : vous ne pouvez pas la manquer.</div>
+      </div>
+    </div>
+
+    <div class="figures">
+      <div class="rv"><strong data-count="16">0</strong><span>ans de métier sur la Côte de Nacre</span></div>
+      <div class="rv d1"><strong data-count="40">0</strong><span>couverts en salle</span></div>
+      <div class="rv d2"><strong data-count="30">0</strong><span>places en terrasse aux beaux jours</span></div>
+      <div class="rv d3"><strong><b data-count="100" style="font-weight:inherit">0</b><sup>%</sup></strong><span>fait maison, du velouté au dessert</span></div>
+    </div>
+
+    <div class="press rv">
+      <span class="src">Tendance Ouest</span>
+      <q>Bonne table près de Caen</q>
+      <span>Le Plan B affiche complet le midi : pensez à réserver.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ L'ARDOISE ============ -->
+<section class="ardoise" id="ardoise">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="eyebrow rv">L'ardoise du midi</span>
+        <h2 class="split">Composez <em>votre midi.</em></h2>
+        <p class="lead rv">Du lundi au vendredi, l'ardoise change avec le marché. Cochez ce qui vous fait envie, on s'occupe du reste. Comptez une heure à table, pas plus.</p>
+        <div class="sugg rv">
+          <h4>Suggestions du chef, en ce moment</h4>
+          <ul>
+            <li><div><b>Saint-Jacques</b><span>sauce chorizo, purée de petits pois</span></div><em>21 €</em></li>
+            <li><div><b>Filet de perche</b><span>beurre blanc, légumes rôtis</span></div><em>18 €</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="board rv d1" role="group" aria-label="Calculateur de formule du midi">
+        <h3>Formule du midi</h3>
+        <p class="when">servie du lundi au vendredi</p>
+        <div class="picks">
+          <button class="pick" data-k="e" aria-pressed="false"><span class="box"></span><span>Entrée du jour</span></button>
+          <button class="pick" data-k="p" aria-pressed="true" disabled><span class="box"></span><span>Plat du jour <small>toujours dans la formule</small></span></button>
+          <button class="pick" data-k="d" aria-pressed="false"><span class="box"></span><span>Dessert à la carte</span></button>
+        </div>
+        <div class="total">
+          <span class="lbl" id="formLbl">Plat du jour</span>
+          <span class="price" id="formPrice">13,50€</span>
+        </div>
+        <p class="note">+3 € pour un café ou thé gourmand · prix TTC, service compris</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LA CARTE ============ -->
+<section class="carte" id="carte">
+  <div class="wrap">
+    <div class="carte-head">
+      <div>
+        <span class="eyebrow rv">La carte</span>
+        <h2 class="split" style="margin-top:22px">Tout est <em>fait ici.</em></h2>
+      </div>
+      <p class="rv">Survolez les plats marqués d'un point doré pour les voir arriver. Prix TTC, service compris, hors boissons. Provenance de nos viandes : UE.</p>
+    </div>
+    <div class="carte-body">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div id="panels"></div>
+    </div>
+  </div>
+  <div class="floater" id="floater" aria-hidden="true"><img alt=""></div>
+</section>
+
+<!-- ============ LE PASSE ============ -->
+<section class="passe" id="passe">
+    <div class="wrap head rv">
+      <div>
+        <span class="eyebrow">En cuisine</span>
+        <h2 style="margin-top:20px">Ça sort <em>du passe.</em></h2>
+      </div>
+      <p>Une partie de ce qui part de la cuisine au fil des saisons. L'ardoise change, l'exigence reste.</p>
+    </div>
+    <div class="carousel" id="carousel" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Plats qui sortent de la cuisine"></div>
+    <div class="car-ui">
+      <button class="arrow" id="prev" aria-label="Plat précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div><div class="car-count" aria-live="polite"><b id="carNum">01</b>/ <span id="carTot">05</span></div><div class="car-bar"><i id="carBar"></i></div></div>
+      <button class="arrow" id="next" aria-label="Plat suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+</section>
+
+<!-- ============ LE PLAN ============ -->
+<section class="plan" id="plan">
+  <div class="wrap">
+    <div class="plan-head">
+      <div>
+        <span class="eyebrow rv">Le lieu</span>
+        <h2 class="split" style="margin-top:22px">Le plan <em>du Plan&nbsp;B.</em></h2>
+      </div>
+      <p class="rv">Cliquez sur une pièce pour faire le tour du propriétaire. Plan schématique : l'échelle est approximative, l'appétit ne l'est pas.</p>
+    </div>
+    <div class="plan-body">
+      <div class="blueprint rv">
+        <svg viewBox="0 0 1000 640" role="img" aria-label="Plan schématique du restaurant">
+          <defs>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#1D372E" stroke-width="2.4"/></pattern>
+            <pattern id="paving" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="none" stroke="#1D372E" stroke-opacity=".12"/></pattern>
+          </defs>
+          <!-- rue -->
+          <rect x="0" y="520" width="1000" height="120" fill="#1D372E" fill-opacity=".05"/>
+          <line x1="0" y1="582" x2="1000" y2="582" stroke="#1D372E" stroke-width="2" stroke-dasharray="26 18" opacity=".35"/>
+          <g opacity=".5"><rect x="780" y="530" width="12" height="100" fill="#1D372E"/><rect x="804" y="530" width="12" height="100" fill="#1D372E"/><rect x="828" y="530" width="12" height="100" fill="#1D372E"/><rect x="852" y="530" width="12" height="100" fill="#1D372E"/></g>
+          <text x="30" y="612" font-size="14" letter-spacing="4">ROUTE DE CAEN</text>
+
+          <!-- terrasse -->
+          <g class="zone" data-zone="terrasse" tabindex="0" role="button" aria-label="La terrasse">
+            <rect class="hit" x="690" y="50" width="280" height="400" fill="url(#paving)"/>
+            <rect x="690" y="50" width="280" height="400" fill="url(#paving)"/>
+            <g stroke="#1D372E" stroke-width="1.5" stroke-dasharray="6 6" opacity=".55"><line x1="700" y1="110" x2="960" y2="110"/><line x1="700" y1="190" x2="960" y2="190"/><line x1="700" y1="270" x2="960" y2="270"/><line x1="700" y1="350" x2="960" y2="350"/></g>
+            <g fill="#fff" stroke="#1D372E" stroke-width="2">
+              <circle cx="760" cy="150" r="20"/><circle cx="880" cy="150" r="20"/><circle cx="760" cy="240" r="20"/><circle cx="880" cy="240" r="20"/><circle cx="760" cy="330" r="20"/><circle cx="880" cy="330" r="20"/>
+            </g>
+            <g fill="#1D372E"><rect x="694" y="56" width="10" height="10"/><rect x="956" y="56" width="10" height="10"/><rect x="694" y="434" width="10" height="10"/><rect x="956" y="434" width="10" height="10"/></g>
+            <text x="830" y="410" font-size="15" text-anchor="middle" letter-spacing="3">TERRASSE · 30 PL.</text>
+            <g class="pin"><circle cx="820" cy="196" r="16" fill="#E7B23C"/><text x="820" y="201" font-size="14" text-anchor="middle" font-weight="500">3</text></g>
+          </g>
+
+          <!-- cuisine -->
+          <g class="zone" data-zone="cuisine" tabindex="0" role="button" aria-label="La cuisine">
+            <rect class="hit" x="50" y="50" width="220" height="190"/>
+            <g fill="none" stroke="#1D372E" stroke-width="2"><rect x="66" y="66" width="188" height="34"/><rect x="66" y="66" width="34" height="158"/><circle cx="130" cy="83" r="9"/><circle cx="160" cy="83" r="9"/><circle cx="190" cy="83" r="9"/><circle cx="220" cy="83" r="9"/></g>
+            <rect x="150" y="150" width="90" height="40" fill="none" stroke="#1D372E" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="195" y="175" font-size="11" text-anchor="middle">PASSE</text>
+            <text x="160" y="226" font-size="15" text-anchor="middle" letter-spacing="3">CUISINE</text>
+            <g class="pin"><circle cx="120" cy="170" r="16" fill="#E7B23C"/><text x="120" y="175" font-size="14" text-anchor="middle" font-weight="500">4</text></g>
+          </g>
+
+          <!-- coin bibliothèque / escalier -->
+          <g class="zone" data-zone="biblio" tabindex="0" role="button" aria-label="Le coin bibliothèque">
+            <rect class="hit" x="270" y="50" width="170" height="190"/>
+            <g stroke="#1D372E" stroke-width="2" fill="none"><rect x="290" y="66" width="110" height="130"/><line x1="290" y1="82" x2="400" y2="82"/><line x1="290" y1="98" x2="400" y2="98"/><line x1="290" y1="114" x2="400" y2="114"/><line x1="290" y1="130" x2="400" y2="130"/><line x1="290" y1="146" x2="400" y2="146"/><line x1="290" y1="162" x2="400" y2="162"/><line x1="290" y1="178" x2="400" y2="178"/><path d="M300 190 L345 75 L390 190"/></g>
+            <rect x="408" y="66" width="18" height="110" fill="#1D372E" opacity=".75"/>
+            <text x="355" y="226" font-size="13" text-anchor="middle" letter-spacing="2">ESCALIER · LIVRES</text>
+            <g class="pin"><circle cx="345" cy="140" r="16" fill="#E7B23C"/><text x="345" y="145" font-size="14" text-anchor="middle" font-weight="500">2</text></g>
+          </g>
+
+          <!-- salle -->
+          <g class="zone on" data-zone="salle" tabindex="0" role="button" aria-label="La salle">
+            <rect class="hit" x="50" y="240" width="640" height="260"/>
+            <rect class="hit" x="440" y="50" width="250" height="190"/>
+            <!-- banquettes cognac -->
+            <rect x="452" y="62" width="226" height="26" rx="10" fill="#B8662A" fill-opacity=".85"/>
+            <rect x="62" y="258" width="26" height="226" rx="10" fill="#B8662A" fill-opacity=".85"/>
+            <g fill="#fff" stroke="#1D372E" stroke-width="2">
+              <rect x="462" y="104" width="46" height="46"/><rect x="540" y="104" width="46" height="46"/><rect x="618" y="104" width="46" height="46"/>
+              <rect x="104" y="270" width="46" height="46"/><rect x="104" y="350" width="46" height="46"/><rect x="104" y="430" width="46" height="46"/>
+              <rect x="230" y="290" width="54" height="54"/><rect x="340" y="290" width="54" height="54"/><rect x="450" y="290" width="54" height="54"/><rect x="560" y="290" width="54" height="54"/>
+              <rect x="230" y="400" width="54" height="54"/><rect x="340" y="400" width="54" height="54"/><rect x="450" y="400" width="54" height="54"/>
+            </g>
+            <g fill="#1D372E" opacity=".5">
+              <circle cx="485" cy="168" r="9"/><circle cx="563" cy="168" r="9"/><circle cx="641" cy="168" r="9"/>
+              <circle cx="168" cy="293" r="9"/><circle cx="168" cy="373" r="9"/><circle cx="168" cy="453" r="9"/>
+              <circle cx="257" cy="275" r="9"/><circle cx="257" cy="360" r="9"/><circle cx="367" cy="275" r="9"/><circle cx="367" cy="360" r="9"/><circle cx="477" cy="275" r="9"/><circle cx="477" cy="360" r="9"/><circle cx="587" cy="275" r="9"/><circle cx="587" cy="360" r="9"/>
+              <circle cx="257" cy="470" r="9"/><circle cx="367" cy="470" r="9"/><circle cx="477" cy="470" r="9"/>
+            </g>
+            <!-- comptoir -->
+            <path d="M560 400 h110 v86 h-30 v-56 h-80z" fill="#1D372E" fill-opacity=".14" stroke="#1D372E" stroke-width="2"/>
+            <text x="615" y="420" font-size="11" text-anchor="middle">COMPTOIR</text>
+            <text x="565" y="218" font-size="15" text-anchor="middle" letter-spacing="3">SALLE · 40 COUVERTS</text>
+            <g class="pin"><circle cx="300" cy="380" r="16" fill="#E7B23C"/><text x="300" y="385" font-size="14" text-anchor="middle" font-weight="500">1</text></g>
+          </g>
+
+          <!-- entrée -->
+          <g class="zone" data-zone="facade" tabindex="0" role="button" aria-label="La façade">
+            <rect class="hit" x="300" y="500" width="160" height="40"/>
+            <path d="M330 500 a50 50 0 0 1 50 -50" fill="none" stroke="#1D372E" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M430 500 a50 50 0 0 0 -50 -50" fill="none" stroke="#1D372E" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <g class="pin"><circle cx="380" cy="522" r="16" fill="#E7B23C"/><text x="380" y="527" font-size="14" text-anchor="middle" font-weight="500">5</text></g>
+            <text x="480" y="528" font-size="13" letter-spacing="2">ENTRÉE</text>
+          </g>
+
+          <!-- murs en pierre -->
+          <g fill="url(#hatch)" stroke="#1D372E" stroke-width="1.5">
+            <rect x="40" y="40" width="660" height="12"/><rect x="40" y="488" width="290" height="12"/><rect x="430" y="488" width="270" height="12"/>
+            <rect x="40" y="40" width="12" height="460"/><rect x="688" y="40" width="12" height="160"/><rect x="688" y="300" width="12" height="200"/>
+            <rect x="52" y="234" width="120" height="8"/><rect x="230" y="234" width="40" height="8"/><rect x="268" y="52" width="8" height="190"/>
+          </g>
+          <rect x="980" y="40" width="10" height="420" fill="url(#hatch)" stroke="#1D372E" stroke-width="1.5"/>
+          <rect x="690" y="40" width="300" height="10" fill="url(#hatch)" stroke="#1D372E" stroke-width="1.5"/>
+          <!-- nord -->
+          <g transform="translate(930 560)"><circle r="26" fill="none" stroke="#1D372E" stroke-width="1.5"/><path d="M0 -20 L7 6 L0 0 L-7 6Z" fill="#1D372E"/><text y="-30" font-size="12" text-anchor="middle">N</text></g>
+        </svg>
+        <span class="legend">PIERRE DE CAEN ▨ · BANQUETTES <span style="color:#B8662A">■</span></span>
+      </div>
+
+      <div class="card rv d1" aria-live="polite">
+        <div class="ph" id="zonePh">
+          <img src="./assets/salle.jpg" alt="La salle et ses banquettes en velours cognac" data-z="salle" class="on">
+          <img src="./assets/salle-2.jpg" alt="Le coin bibliothèque sous l'escalier" data-z="biblio">
+          <img src="./assets/terrasse.jpg" alt="La terrasse sous la pergola" data-z="terrasse">
+          <img src="./assets/foie-gras.jpg" alt="Assiette de foie gras maison" data-z="cuisine">
+          <img src="./assets/devanture.jpg" alt="La façade route de Caen" data-z="facade">
+        </div>
+        <div class="tx">
+          <small id="zNum">01 / 05</small>
+          <h3 id="zTitle">La salle</h3>
+          <p id="zText"></p>
+          <div class="zone-btns" id="zoneBtns"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HORAIRES ============ -->
+<section class="infos" id="infos">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rv">
+        <span class="eyebrow">Horaires</span>
+        <h2 style="margin:22px 0 34px">Midi <em>&amp; soir.</em></h2>
+        <div class="week" id="week"></div>
+        <p class="hours-note">Fermé le mercredi soir, le samedi midi et le dimanche. Horaires indicatifs : un coup de fil pour en être sûr.</p>
+      </div>
+      <div class="access rv d1">
+        <div class="blk"><small>Adresse</small><p>11 route de Caen<br>14440 Douvres-la-Délivrande</p>
+          <a class="lk" href="https://www.google.com/maps/search/?api=1&query=Le+Plan+B+11+route+de+Caen+14440+Douvres-la-D%C3%A9livrande" target="_blank" rel="noopener">Itinéraire ↗</a></div>
+        <div class="blk"><small>Téléphone</small><p><a href="tel:+33231977679">02 31 97 76 79</a></p><a class="lk" href="tel:+33231977679">Appeler maintenant</a></div>
+        <div class="blk"><small>À savoir</small><p style="font-size:20px">À 15 minutes de Caen, à deux pas de la Côte de Nacre. Terrasse dès les beaux jours.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÉSERVER ============ -->
+<section class="resa" id="reserver">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="eyebrow rv">Réserver</span>
+        <h2 class="split">Le midi, <em>c'est vite complet.</em></h2>
+        <p class="lead rv">Le plus simple reste un coup de fil. Vous pouvez aussi laisser une demande ici, on vous rappelle pour confirmer.</p>
+        <a href="tel:+33231977679" class="phone rv">02 31 97 76 79</a>
+        <div class="noel rv">
+          <span class="star">✦</span>
+          <p><b>Décembre au Plan B</b>Un menu spécial fêtes est en préparation. Demandez-le au téléphone, ou pensez-y pour vos repas de fin d'année.</p>
+        </div>
+      </div>
+
+      <form class="form rv d1" id="form" novalidate>
+        <div id="formFields">
+          <h3>Demande de table</h3>
+          <div class="seg" role="radiogroup" aria-label="Service">
+            <button type="button" class="on" data-s="midi" role="radio" aria-checked="true">Le midi</button>
+            <button type="button" data-s="soir" role="radio" aria-checked="false">Le soir</button>
+          </div>
+          <div class="fields">
+            <div><label for="fDate">Date</label><input id="fDate" type="date" required></div>
+            <div><label>Couverts</label><div class="stepper"><button type="button" id="minus" aria-label="Moins">−</button><output id="cov">2</output><button type="button" id="plus" aria-label="Plus">+</button></div></div>
+            <div class="full"><label for="fName">Nom</label><input id="fName" autocomplete="name" placeholder="Votre nom" required></div>
+            <div class="full"><label for="fTel">Téléphone</label><input id="fTel" type="tel" autocomplete="tel" placeholder="06 …" required></div>
+          </div>
+          <button class="btn send" type="submit">Envoyer la demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="fine" id="dayWarn">La table est confirmée par téléphone.</p>
+        </div>
+        <div class="done" id="done">
+          <div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F4EEE3" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
+          <h3>C'est noté !</h3>
+          <p id="doneTxt"></p>
+          <p class="fine">Maquette : aucune donnée n'est envoyée.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <img src="./assets/logo.png" alt="Le Plan B">
+        <div><h5>Le Plan B</h5><p>Brasserie fait maison<br>11 route de Caen<br>14440 Douvres-la-Délivrande</p></div>
+        <div><h5>Contact</h5><p><a href="tel:+33231977679">02 31 97 76 79</a><br>Réservation conseillée le midi</p></div>
+        <div><h5>Ouvert</h5><p>Lun, mar, jeu, ven : midi &amp; soir<br>Mer : midi · Sam : soir<br>Fermé le dimanche</p></div>
+      </div>
+    </div>
+    <div class="giant" aria-hidden="true">Le Plan <em>B</em></div>
+    <div class="wrap legal"><span>© Le Plan B · Prix TTC, service compris · Provenance de nos viandes : UE</span><span>L'abus d'alcool est dangereux pour la santé.</span></div>
+  </footer>
+</section>
+</main>
+
+<script>
+/* ===== Données ===== */
+// Horaires supposés (à confirmer avec l'établissement) : 0 = dimanche
+const SERVICE = { midi: [12*60, 14*60], soir: [19*60, 21*60+30] };
+const OPEN = { 0:[], 1:['midi','soir'], 2:['midi','soir'], 3:['midi'], 4:['midi','soir'], 5:['midi','soir'], 6:['soir'] };
+const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+
+const HERO = [
+  { img:'pl-veloute', name:'Velouté Dubarry', note:'Chou-fleur, croûtons, huile verte' },
+  { img:'pl-bar', name:'Filet de bar de ligne', note:'Pesto roquette, légumes' },
+  { img:'pl-foie-gras', name:'Foie gras maison', note:'Chutney, pain grillé' },
+  { img:'pl-raie', name:'Aile de raie aux câpres', note:'Légumes du moment' },
+  { img:'pl-croque-saumon', name:'Croque saumon', note:'Saumon fumé, salade' }
+];
+
+const CARTE = [
+  { id:'entrees', t:'Entrées', h:'Pour <em>commencer</em>', items:[
+    ['Harengs pomme à l\'huile','Harengs, pomme de terre, oignons, carottes','8 €'],
+    ['Terrine de campagne','Et sa compotée d\'oignons','8 €'],
+    ['Pain perdu au camembert','Et jambon fumé','8 €'],
+    ['Gaufre de saumon','Au fromage frais et aux herbes','8 €','gaufre-saumon']]},
+  { id:'viandes', t:'Viandes', h:'Côté <em>boucher</em>', items:[
+    ['Burger du Plan B','Pain burger, tomate, cheddar, lard, steak, sauce burger, salade','15,50 €','burger'],
+    ['Pièce du boucher','Environ 170 g','16 €'],
+    ['Tartare de bœuf','Et ses condiments','15,90 €']]},
+  { id:'poissons', t:'Poissons', h:'Côté <em>marée</em>', items:[
+    ['Fish and chips','','15,90 €'],
+    ['Aile de raie','Aux câpres ou au camembert','15,50 €','pl-raie'],
+    ['Poisson du moment','Voir l\'ardoise ou demander en salle','ardoise']]},
+  { id:'croques', t:'Croques', h:'Nos <em>croques</em>', items:[
+    ['Croque monsieur','Pain, jambon, fromage, crème','9,90 €'],
+    ['Croque madame','Pain, jambon, fromage, crème, œuf à cheval','11,50 €'],
+    ['Croque poulet','Pain, blanc de volaille, crème, fromage','14 €'],
+    ['Croque saumon','Pain, saumon fumé, crème, fromage','14 €','pl-croque-saumon'],
+    ['Croque normand','Pain, andouille, crème, pont-l\'évêque, oignons','13 €']]},
+  { id:'salades', t:'Salades', h:'Les <em>salades</em>', items:[
+    ['Salade normande','Salade, tomate, toast, camembert, lardons','14,50 €'],
+    ['Salade façon Caesar','Salade, blanc de volaille, croûtons, parmesan, sauce Caesar','14,50 €']]},
+  { id:'desserts', t:'Desserts', h:'Pour <em>finir</em>', items:[
+    ['Crème brûlée','','6,50 €'],
+    ['Mi-cuit au chocolat','Et sa crème anglaise','6,50 €'],
+    ['Île flottante','','6,50 €'],
+    ['Moelleux aux pommes','','6,50 €'],
+    ['Dessert du moment','Demandez en salle','6,50 €','sq-poire'],
+    ['Café ou thé gourmand','+3 € dans la formule du midi','9 €']]},
+  { id:'glaces', t:'Glaces', h:'Les <em>glaces</em>', items:[
+    ['Une boule','','3 €'],['Deux boules','','5 €'],['Trois boules','','7 €'],
+    ['Les parfums','Vanille, fraise, chocolat, cassis, caramel, menthe, citron, pêche','']]},
+  { id:'enfant', t:'Enfants', h:'Menu <em>enfant</em> · 10,90 €', kids:true }
+];
+
+const PASSE = [
+  ['pl-bar','Filet de bar de ligne','pesto roquette, légumes','T.04','-2deg'],
+  ['pl-foie-gras','Foie gras maison','chutney, pain grillé','T.07','1.5deg'],
+  ['pl-veloute','Velouté Dubarry','chou-fleur, croûtons','T.02','-1deg'],
+  ['pl-croque-saumon','Croque saumon','saumon fumé, salade','T.09','2deg'],
+  ['pl-raie','Aile de raie aux câpres','légumes du moment','T.05','-1.5deg']
+];
+
+const ZONES = {
+  salle:{n:1,t:'La salle',x:'Quarante couverts sous les appliques en laiton : banquettes en velours cognac, tables en bois blond, chaises vert sapin. Lumineuse le midi, chaleureuse le soir.'},
+  biblio:{n:2,t:'Le coin bibliothèque',x:'Sous l\'escalier, une niche noire garnie de livres, de plantes et d\'un grand miroir rond. La table la plus demandée pour les tête-à-tête.'},
+  terrasse:{n:3,t:'La terrasse',x:'Une trentaine de places sous la pergola, entre les vieux murs de pierre et les plantes. Ouverte dès que le temps le permet.'},
+  cuisine:{n:4,t:'La cuisine',x:'Tout part d\'ici : produits frais, achetés localement, cuisinés sur place. Du velouté au dessert, rien n\'arrive tout prêt.'},
+  facade:{n:5,t:'La façade',x:'Une maison en pierre de Caen route de Caen, avec ses stores vert sapin. Arrêt de bus juste devant, passage piéton à côté.'}
+};
+
+const $ = (s, c=document) => c.querySelector(s);
+const $$ = (s, c=document) => [...c.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad = n => String(n).padStart(2,'0');
+const fmt = m => `${Math.floor(m/60)}h${m%60 ? pad(m%60) : ''}`;
+
+/* ===== Rideau + titre ===== */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    $('#curtain').classList.add('out');
+    setTimeout(() => $('#swap').classList.add('struck'), 1400);
+    setTimeout(() => $('#swap').classList.add('swapped'), 2200);
+  }, reduce ? 0 : 900);
+});
+setTimeout(() => $('#curtain').classList.add('out'), 3500); // garde-fou
+
+/* ===== Nav ===== */
+const nav = $('#nav');
+const onScrollNav = () => nav.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScrollNav, { passive:true }); onScrollNav();
+const sheet = $('#sheet');
+$('#burger').onclick = () => { sheet.classList.add('on'); sheet.setAttribute('aria-hidden','false'); };
+const closeSheet = () => { sheet.classList.remove('on'); sheet.setAttribute('aria-hidden','true'); };
+$('#closeSheet').onclick = closeSheet; $$('a', sheet).forEach(a => a.onclick = closeSheet);
+
+/* ===== Statut ouvert / fermé ===== */
+function status(now = new Date()) {
+  const d = now.getDay(), m = now.getHours()*60 + now.getMinutes();
+  for (const s of OPEN[d]) { const [a,b] = SERVICE[s]; if (m >= a && m < b) return { open:true, txt:`Ouvert · jusqu'à ${fmt(b)}` }; }
+  for (let i = 0; i < 8; i++) {
+    const dd = (d + i) % 7;
+    for (const s of OPEN[dd]) { const a = SERVICE[s][0]; if (i > 0 || a > m) {
+      const when = i === 0 ? 'à' : i === 1 ? 'demain' : DAYS[dd].toLowerCase();
+      return { open:false, txt: i === 0 ? `Fermé · ouvre à ${fmt(a)}` : `Fermé · ${when} ${s}` };
+    } }
+  }
+  return { open:false, txt:'Fermé' };
+}
+const st = status();
+$('#status').classList.toggle('open', st.open); $('#status span').textContent = st.txt;
+
+/* ===== Assiette du hero ===== */
+const plates = $('#plates'), dots = $('#dots');
+HERO.forEach((p, i) => {
+  const im = new Image(); im.src = `./assets/${p.img}.jpg`; im.alt = p.name; plates.append(im);
+  const b = document.createElement('button'); b.setAttribute('aria-label', p.name); b.onclick = () => { show(i); restart(); }; dots.append(b);
+});
+let cur = -1, timer;
+function show(i) {
+  const imgs = $$('img', plates);
+  if (cur >= 0) { imgs[cur].classList.remove('on'); imgs[cur].classList.add('off'); const o = imgs[cur]; setTimeout(() => o.classList.remove('off'), 1400); }
+  cur = i; imgs[i].classList.add('on');
+  $$('button', dots).forEach((b, k) => b.classList.toggle('on', k === i));
+  $('#dishName').textContent = HERO[i].name; $('#dishNote').textContent = HERO[i].note;
+}
+const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((cur + 1) % HERO.length), 4800); };
+show(0); restart();
+
+/* ===== Révélations ===== */
+$$('.split').forEach(el => {
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/([ \t\n]+)/).forEach(w => {
+        if (!w.trim()) { frag.append(w); return; }
+        const o = document.createElement('span'); o.className = 'w'; const i = document.createElement('span'); i.textContent = w; o.append(i); frag.append(o);
+      });
+      n.replaceWith(frag);
+    } else walk(n);
+  });
+  walk(el);
+  $$('.w > span', el).forEach((s, k) => s.style.transitionDelay = `${k * 60}ms`);
+});
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  $$('[data-count]', e.target).concat(e.target.matches('[data-count]') ? [e.target] : []).forEach(countUp);
+}), { threshold:.18, rootMargin:'0px 0px -6% 0px' });
+$$('.rv, .split').forEach(el => io.observe(el));
+function countUp(el) {
+  const to = +el.dataset.count; if (reduce) { el.textContent = to; return; }
+  const t0 = performance.now(), dur = 1600;
+  const tick = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+
+/* ===== Ardoise : calcul de la formule ===== */
+const PRICES = { p:'13,50', ep:'16,90', pd:'16,90', epd:'19,90' };
+const LBL = { p:'Plat du jour', ep:'Entrée + plat', pd:'Plat + dessert', epd:'Entrée + plat + dessert' };
+$$('.pick:not([disabled])').forEach(b => b.onclick = () => {
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  const on = k => $(`.pick[data-k="${k}"]`).getAttribute('aria-pressed') === 'true';
+  const key = (on('e') ? 'e' : '') + 'p' + (on('d') ? 'd' : '');
+  const pr = $('#formPrice'); pr.textContent = PRICES[key] + '€'; $('#formLbl').textContent = LBL[key];
+  pr.classList.remove('bump'); void pr.offsetWidth; pr.classList.add('bump');
+});
+
+/* ===== La carte ===== */
+const tabs = $('#tabs'), panels = $('#panels');
+CARTE.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.role = 'tab'; b.id = `tab-${c.id}`; b.setAttribute('aria-controls', `p-${c.id}`);
+  b.innerHTML = `${c.t}<small>${c.kids ? '' : pad(c.items.length)}</small>`;
+  b.onclick = () => openTab(i); tabs.append(b);
+  const p = document.createElement('div'); p.className = 'panel'; p.id = `p-${c.id}`; p.role = 'tabpanel';
+  let html = `<h3>${c.h}</h3>`;
+  if (c.kids) {
+    html += `<div class="enfant"><ol><li>Une boisson : coca, jus d'orange, jus de pomme ou limonade</li><li>Steak haché, nuggets ou jambon</li><li>Glace une boule ou gâteau au chocolat</li></ol></div>`;
+  } else {
+    html += c.items.map(([n, d, pr, img]) => {
+      const price = pr === 'ardoise' ? 'à l\'ardoise' : pr;
+      const src = img ? `./assets/${img}.jpg` : '';
+      return `<div class="item"${img ? ` data-img="${src}"` : ''}>${img ? `<span class="thumb"><img src="${src}" alt="" loading="lazy"></span>` : ''}<span class="n">${n}</span><span class="p">${price}</span>${d ? `<span class="d">${d}</span>` : ''}</div>`;
+    }).join('');
+  }
+  p.innerHTML = html; panels.append(p);
+});
+function openTab(i) {
+  $$('button', tabs).forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); });
+  $$('.panel', panels).forEach((p, k) => p.classList.toggle('on', k === i));
+  const b = $$('button', tabs)[i]; if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: b.offsetLeft - 20, behavior:'smooth' });
+}
+openTab(0);
+
+// Assiette qui suit le curseur
+const floater = $('#floater'), fimg = $('img', floater);
+let fx = 0, fy = 0, tx = 0, ty = 0, raf;
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+if (fine) {
+  panels.addEventListener('mouseover', e => { const it = e.target.closest('.item[data-img]'); if (!it) return; fimg.src = it.dataset.img; floater.classList.add('on'); });
+  panels.addEventListener('mouseout', e => { const it = e.target.closest('.item[data-img]'); if (it && !it.contains(e.relatedTarget)) floater.classList.remove('on'); });
+  addEventListener('mousemove', e => { tx = e.clientX + 240; ty = e.clientY - 30; if (!raf) raf = requestAnimationFrame(follow); });
+}
+function follow() {
+  fx += (tx - fx) * .14; fy += (ty - fy) * .14;
+  floater.style.left = fx + 'px'; floater.style.top = fy + 'px';
+  raf = Math.abs(tx - fx) + Math.abs(ty - fy) > .5 ? requestAnimationFrame(follow) : null;
+}
+
+/* ===== Le passe (carrousel) ===== */
+const car = $('#carousel'), bar = $('#carBar'), DUR = 5000;
+car.innerHTML = PASSE.map(([img, n, d, t, r], i) => `
+  <article class="shot" data-i="${i}" aria-label="${n}"><div class="disc"><img src="./assets/${img}.jpg" alt="${n}" draggable="false"></div>
+  <div class="ticket" style="--r:${r}"><div class="row"><span>${t}</span><span>Envoyé</span></div><strong>${n}</strong><span>${d}</span></div></article>`).join('');
+const shots = $$('.shot', car), N = shots.length;
+$('#carTot').textContent = pad(N);
+let ci = 0, spin = 0, carTimer, carVisible = false;
+const offset = i => { let o = i - ci; if (o > N / 2) o -= N; if (o < -N / 2) o += N; return o; };
+function layout() {
+  const mob = innerWidth <= 900, gap = mob ? innerWidth * .62 : Math.min(innerWidth * .3, 470);
+  shots.forEach((el, i) => {
+    const o = offset(i), a = Math.abs(o);
+    const sc = a === 0 ? 1 : a === 1 ? .56 : .34;
+    const y = a === 0 ? 0 : a === 1 ? (mob ? 40 : 70) : 120;
+    el.style.transform = `translate3d(${o * gap}px,${y}px,0) scale(${sc})`;
+    el.style.opacity = a === 0 ? 1 : a === 1 ? .35 : 0;
+
+    el.style.pointerEvents = a > 1 ? 'none' : '';
+    el.style.zIndex = 3 - a;
+    el.classList.toggle('active', a === 0);
+    el.setAttribute('aria-hidden', a !== 0);
+    $('.disc img', el).style.transform = `rotate(${spin}deg)`;
+  });
+  $('#carNum').textContent = pad(ci + 1);
+}
+function go(d) { ci = (ci + d + N) % N; spin -= d * 360; layout(); runBar(); }
+function runBar() {
+  clearTimeout(carTimer); bar.classList.remove('run'); void bar.offsetWidth;
+  if (reduce || !carVisible) return;
+  bar.style.setProperty('--dur', DUR + 'ms'); bar.classList.add('run');
+  carTimer = setTimeout(() => go(1), DUR);
+}
+$('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
+shots.forEach(el => el.addEventListener('click', () => { const o = offset(+el.dataset.i); if (o) go(o); }));
+car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+car.addEventListener('mouseenter', () => { clearTimeout(carTimer); bar.classList.remove('run'); });
+car.addEventListener('mouseleave', runBar);
+let sx = null;
+car.addEventListener('pointerdown', e => { sx = e.clientX; });
+addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); });
+new IntersectionObserver(([e]) => { carVisible = e.isIntersecting; runBar(); }, { threshold:.35 }).observe(car);
+addEventListener('resize', layout); layout();
+
+/* ===== Parallaxe façade ===== */
+const par = $('[data-parallax]');
+function parallax() {
+  const r = par.parentElement.getBoundingClientRect();
+  const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+  par.style.transform = `translate3d(0,${-8 - p * 10}%,0)`;
+}
+const onScroll = () => { if (!reduce) parallax(); };
+addEventListener('scroll', onScroll, { passive:true }); addEventListener('resize', onScroll); onScroll();
+
+/* ===== Le plan ===== */
+const zoneKeys = Object.keys(ZONES);
+const zb = $('#zoneBtns');
+zoneKeys.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.textContent = ZONES[k].t.replace(/^L[ae] |^L'/, ''); b.dataset.z = k; b.onclick = () => setZone(k); zb.append(b); });
+function setZone(k) {
+  const z = ZONES[k];
+  $$('.zone').forEach(g => g.classList.toggle('on', g.dataset.zone === k));
+  $$('#zonePh img').forEach(im => im.classList.toggle('on', im.dataset.z === k));
+  $$('button', zb).forEach(b => b.classList.toggle('on', b.dataset.z === k));
+  $('#zNum').textContent = `${pad(z.n)} / ${pad(zoneKeys.length)}`; $('#zTitle').textContent = z.t; $('#zText').textContent = z.x;
+}
+$$('.zone').forEach(g => {
+  g.addEventListener('click', () => setZone(g.dataset.zone));
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZone(g.dataset.zone); } });
+});
+setZone('salle');
+
+/* ===== Semaine ===== */
+const today = new Date().getDay();
+$('#week').innerHTML = [1,2,3,4,5,6,0].map(d => {
+  const slot = s => { const on = OPEN[d].includes(s); const [a,b] = SERVICE[s];
+    return `<span class="slot${on ? '' : ' off'}"><i></i><span>${s === 'midi' ? 'Midi' : 'Soir'} · ${on ? `${fmt(a)}–${fmt(b)}` : 'fermé'}</span></span>`; };
+  return `<div class="day${d === today ? ' today' : ''}"><b>${DAYS[d]}</b>${slot('midi')}${slot('soir')}</div>`;
+}).join('');
+
+/* ===== Réservation (démo) ===== */
+let service = 'midi', cov = 2;
+$$('.seg button').forEach(b => b.onclick = () => {
+  service = b.dataset.s;
+  $$('.seg button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
+  checkDay();
+});
+const covEl = $('#cov');
+$('#minus').onclick = () => { cov = Math.max(1, cov - 1); covEl.textContent = cov; };
+$('#plus').onclick = () => { cov = Math.min(30, cov + 1); covEl.textContent = cov; };
+const dIn = $('#fDate');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+dIn.min = iso(new Date()); dIn.value = iso(new Date());
+function checkDay() {
+  const w = $('#dayWarn');
+  if (!dIn.value) return;
+  const d = new Date(dIn.value + 'T12:00').getDay();
+  const ok = OPEN[d].includes(service);
+  w.textContent = ok ? 'La table est confirmée par téléphone.' : `Le ${DAYS[d].toLowerCase()} ${service}, le Plan B est fermé. Choisissez un autre jour.`;
+  w.style.color = ok ? '' : '#B8662A'; w.style.opacity = ok ? '' : 1;
+  return ok;
+}
+dIn.onchange = checkDay; checkDay();
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const name = $('#fName'), tel = $('#fTel');
+  for (const f of [name, tel]) if (!f.value.trim()) { f.focus(); f.style.outline = '2px solid #B8662A'; return; }
+  if (!checkDay()) return;
+  const d = new Date(dIn.value + 'T12:00');
+  $('#doneTxt').textContent = `${cov} couvert${cov > 1 ? 's' : ''}, ${DAYS[d.getDay()].toLowerCase()} ${d.getDate()} ${d.toLocaleDateString('fr-FR', { month:'long' })} ${service === 'midi' ? 'midi' : 'soir'}. On vous rappelle très vite au ${tel.value}.`;
+  $('#formFields').style.display = 'none'; $('#done').classList.add('on');
+};
+</script>
+
+<div id="mrlt-badge" style="position:fixed;left:16px;bottom:16px;z-index:2147483647;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:#0f0f0d;color:#f3f1ec;font:500 13px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)">
+  <span style="width:8px;height:8px;border-radius:50%;background:#d4ff3f"></span>
+  <span>Maquette Le Plan B — <a href="https://matteo-rlt.fr/" target="_blank" rel="noopener" style="color:#d4ff3f;text-decoration:none">matteo-rlt.fr</a></span>
+  <button type="button" aria-label="Masquer" onclick="this.parentNode.remove()" style="all:unset;cursor:pointer;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(243,241,236,.12)">×</button>
+</div>
+</body>
+</html>
