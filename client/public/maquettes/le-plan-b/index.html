@@ -82,25 +82,8 @@ h2 em{font-style:italic;font-weight:400}
   background:radial-gradient(60% 70% at 72% 45%,rgba(38,70,57,.55),transparent 70%),radial-gradient(30% 30% at 12% 8%,rgba(231,178,60,.10),transparent 70%),var(--ink)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;width:100%}
 .hero h1{font-family:var(--title);font-weight:400;font-variation-settings:normal;white-space:nowrap;font-size:clamp(70px,11vw,196px);line-height:.86;letter-spacing:-.02em}
-/* Plan A barré → Plan B */
-.swap{position:relative;display:inline-grid;vertical-align:baseline;margin-left:.04em}
-.swap > *{grid-area:1/1}
-.swap .a{position:relative;color:var(--green-3);transition:transform .9s cubic-bezier(.55,0,.75,.2),opacity .6s .15s,filter .6s}
-.swap .a svg{position:absolute;left:-18%;top:26%;width:136%;height:48%;overflow:visible;pointer-events:none}
-.swap .a path{fill:none;stroke:var(--mustard);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
-.swap .b{color:var(--mustard);font-style:italic;padding-right:.06em;clip-path:inset(-20% 100% -20% -10%);transform:translateY(.06em);transition:clip-path 1s cubic-bezier(.65,0,.25,1),transform 1.1s var(--ease)}
-.swap .uline{position:absolute;left:-8%;width:122%;bottom:-.1em;height:.2em;overflow:visible;pointer-events:none}
-.swap .uline path{fill:none;stroke:var(--mustard);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;opacity:.85}
-/* 1. on barre le A, en deux traits */
-.swap.struck .a{animation:nudge .45s .1s}
-.swap.struck .a path:nth-child(1){stroke-dashoffset:0;transition:stroke-dashoffset .38s cubic-bezier(.6,0,.4,1)}
-.swap.struck .a path:nth-child(2){stroke-dashoffset:0;transition:stroke-dashoffset .32s cubic-bezier(.6,0,.4,1) .3s}
-@keyframes nudge{30%{transform:translateX(-.02em) rotate(-2deg)}60%{transform:translateX(.015em) rotate(1deg)}}
-/* 2. le A tombe, le B s'écrit, souligné */
-.swap.swapped .a{transform:translateY(.55em) rotate(-14deg);opacity:0;filter:blur(3px)}
-.swap.swapped .b{clip-path:inset(-20% -20% -20% -10%);transform:none;transition-delay:.25s}
-.swap.swapped .uline path{stroke-dashoffset:0;transition:stroke-dashoffset .7s cubic-bezier(.6,0,.3,1) 1.05s}
-@media (prefers-reduced-motion:reduce){.swap *{transition:none!important;animation:none!important}}
+.swap{position:relative;display:inline-block;margin-left:.04em}
+.swap .b{display:inline-block;color:var(--mustard);font-style:italic;padding-right:.06em}
 .hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,36px);line-height:1.2;margin:22px 0 22px;color:var(--stone)}
 .hero .lead{max-width:470px;opacity:.78}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
@@ -505,7 +488,7 @@ footer{margin-top:clamp(90px,10vw,140px);border-top:1px solid rgba(244,238,227,.
   <div class="wrap">
     <div>
       <span class="eyebrow rv">Brasserie · Douvres-la-Délivrande</span>
-      <h1 style="margin-top:24px" aria-label="Le plan B">Le plan <span class="swap" id="swap" aria-hidden="true"><span class="a">A<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M3 27 C 28 22, 52 17, 97 9"/><path pathLength="1" d="M8 36 C 36 30, 62 25, 94 19"/></svg></span><span class="b">B</span><svg class="uline" viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C 22 2, 48 9, 70 4 S 92 3, 98 5"/></svg></span></h1>
+      <h1 style="margin-top:24px" aria-label="Le plan B">Le plan <span class="swap" id="swap" aria-hidden="true"><span class="b">B</span></span></h1>
       <p class="sub rv d1">Celui qu'on choisit en premier.</p>
       <p class="lead rv d2">Une cuisine de brasserie fraîche, locale et faite maison, servie dans une maison en pierre de Caen. Midi et soir, route de Caen.</p>
       <div class="cta rv d3">
@@ -811,8 +794,6 @@ const fmt = m => `${Math.floor(m/60)}h${m%60 ? pad(m%60) : ''}`;
 window.addEventListener('load', () => {
   setTimeout(() => {
     $('#curtain').classList.add('out');
-    setTimeout(() => $('#swap').classList.add('struck'), reduce ? 0 : 1300);
-    setTimeout(() => $('#swap').classList.add('swapped'), reduce ? 0 : 2150);
   }, reduce ? 0 : 900);
 });
 setTimeout(() => $('#curtain').classList.add('out'), 3500); // garde-fou
