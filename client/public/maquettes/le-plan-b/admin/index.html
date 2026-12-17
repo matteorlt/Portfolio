@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1D372E">
+<title>Espace propriétaire · Le Plan B</title>
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ink:#0B120F; --green:#1D372E; --green-2:#264639; --cream:#F4EEE3; --paper:#FBF8F2;
+  --stone:#D8C49C; --cognac:#B8662A; --mustard:#E7B23C; --line:rgba(29,55,46,.14);
+  --serif:'Bodoni Moda',Didot,serif; --sans:'Instrument Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-variation-settings:"opsz" 10}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--cream);color:var(--green);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:var(--serif);font-weight:500}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:99px;font-weight:600;transition:transform .2s var(--ease),background .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--mustard);color:var(--green)}
+.btn-green{background:var(--green);color:var(--cream)}
+.btn-ghost{border:1px solid var(--line);background:var(--paper)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+:focus-visible{outline:2px solid var(--mustard);outline-offset:2px}
+
+/* ---------- Connexion ---------- */
+.login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,var(--green-2),var(--ink));color:var(--cream)}
+.login-card{width:100%;max-width:400px;text-align:center}
+.login-card img{width:84px;margin:0 auto 22px;border-radius:50%}
+.login-card h1{font-family:var(--serif);font-weight:500;font-size:42px;line-height:1.02;margin:10px 0 12px}
+.login-card h1 em{color:var(--mustard)}
+.login-card p{opacity:.75;font-size:15px}
+.login-card form{margin-top:30px;display:grid;gap:12px}
+.login-card input{height:54px;border-radius:16px;border:1px solid rgba(244,238,227,.2);background:rgba(244,238,227,.06);padding:0 18px;color:var(--cream);font-size:16px}
+.login-card input::placeholder{color:rgba(244,238,227,.45)}
+.sent{margin-top:30px;padding:24px;border-radius:20px;background:rgba(244,238,227,.06);border:1px solid rgba(244,238,227,.14)}
+.sent .env{font-size:34px;margin-bottom:8px}
+.sent b{color:var(--mustard)}
+.sent .btn{margin-top:18px;width:100%}
+.demo-tag{display:inline-block;margin-top:26px;padding:6px 12px;border-radius:99px;border:1px dashed rgba(244,238,227,.3);font-size:12px;opacity:.7}
+.err{color:#ffb38a;font-size:14px;min-height:20px}
+
+/* ---------- Éditeur ---------- */
+.top{position:sticky;top:0;z-index:10;background:var(--green);color:var(--cream);padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px}
+.top img{width:38px;border-radius:50%}
+.top .who{flex:1;min-width:0;line-height:1.2}
+.top .who b{display:block;font-family:var(--serif);font-weight:500;font-size:19px}
+.top .who small{opacity:.6;font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top a,.top button{font-size:13px;padding:8px 12px;border-radius:99px;border:1px solid rgba(244,238,227,.22);white-space:nowrap;text-decoration:none}
+.nav{position:sticky;top:62px;z-index:9;background:var(--cream);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:10px 12px}
+.nav{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+@media (min-width:600px){.nav{justify-content:center}}
+.nav button{flex:none;max-width:none;padding:10px 14px;border-radius:99px;font-weight:600;font-size:14.5px;transition:background .2s,color .2s}
+.nav button.on{background:var(--green);color:var(--cream)}
+main{max-width:760px;margin:0 auto;padding:22px 16px 140px}
+.view{display:none}.view.on{display:block;animation:in .35s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h2{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.05;margin-bottom:6px}
+h2 em{font-style:italic}
+.hint{font-size:14.5px;color:#4d5a54;margin-bottom:18px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -16px 6px;padding-left:16px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:500}
+.cats button small{opacity:.5;margin-left:4px;font-family:var(--mono);font-size:11px}
+.cats button.on{background:var(--green);border-color:var(--green);color:var(--cream)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:84px 1fr;gap:14px;transition:border-color .2s,box-shadow .2s}
+.card:focus-within{border-color:rgba(29,55,46,.4);box-shadow:0 10px 30px -18px rgba(29,55,46,.5)}
+.card.nophoto{grid-template-columns:1fr}
+.ph{width:84px;height:84px;border-radius:16px;overflow:hidden;position:relative;background:repeating-linear-gradient(45deg,rgba(29,55,46,.05) 0 8px,transparent 8px 16px),var(--cream);border:1.5px dashed rgba(29,55,46,.25);display:grid;place-items:center;text-align:center;font-size:11.5px;line-height:1.2;color:rgba(29,55,46,.65);cursor:pointer}
+.ph.has{border:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .cam{font-size:22px;display:block;margin-bottom:2px}
+.ph .edit{position:absolute;right:5px;bottom:5px;width:26px;height:26px;border-radius:50%;background:rgba(11,18,15,.7);color:#fff;display:grid;place-items:center;font-size:13px}
+.ph.busy::after{content:"";position:absolute;inset:0;background:rgba(251,248,242,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%231D372E' stroke-width='3' stroke-dasharray='60 30'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 20 20' to='360 20 20' dur='.8s' repeatCount='indefinite'/%3E%3C/circle%3E%3C/svg%3E") center/28px no-repeat}
+.fields{display:grid;gap:8px;min-width:0}
+.row{display:grid;grid-template-columns:1fr 86px;gap:6px;align-items:start}
+.f{width:100%;border:1px solid transparent;border-radius:10px;background:transparent;padding:6px 8px;margin-left:-8px;transition:background .2s,border-color .2s}
+.f:hover{background:rgba(29,55,46,.04)}
+.f:focus{background:#fff;border-color:rgba(29,55,46,.25);outline:none}
+.f.name{font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.2;resize:none;overflow:hidden;min-height:38px;color:var(--green)}
+.f.desc{font-size:14.5px;color:#3b4a43;resize:none;min-height:34px;line-height:1.4;overflow:hidden}
+.f.price{text-align:right;font-family:var(--serif);font-size:19px;font-weight:500;margin-left:0}
+.f::placeholder{color:rgba(29,55,46,.5)}
+.tools{display:flex;gap:6px;align-items:center;margin-top:2px}
+.tools button{height:32px;min-width:32px;padding:0 10px;border-radius:99px;background:rgba(29,55,46,.06);font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.tools button:hover{background:rgba(29,55,46,.12)}
+.tools .del{margin-left:auto;color:var(--cognac)}
+.tools .addph{font-weight:600}
+.add{width:100%;height:56px;border-radius:18px;border:1.5px dashed rgba(29,55,46,.3);font-weight:600;color:var(--green);transition:background .2s}
+.add:hover{background:rgba(29,55,46,.05)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
+.box h3{font-family:var(--serif);font-weight:500;font-size:22px;margin-bottom:4px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.prices label{display:block;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.prices label span{display:block;font-size:13px;color:#4d5a54}
+.prices input{border:0;width:100%;font-family:var(--serif);font-size:24px;font-weight:500;background:none;outline:none}
+.prices .eur{display:flex;align-items:baseline;gap:4px}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.hours label{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;min-width:0}
+@media (max-width:560px){.hours{grid-template-columns:1fr}}
+.hours label > span{display:block;font-size:13px;color:#4d5a54;margin-bottom:4px}
+.hours .tt{display:flex;align-items:center;gap:6px}
+.hours input{border:0;background:none;font-size:17px;font-weight:600;flex:1;width:0;min-width:0}
+.week{display:grid;gap:8px;margin-top:12px}
+.day{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border:0}
+.day b{font-weight:600}
+.tog{height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;background:#fff;color:rgba(29,55,46,.45);transition:all .2s}
+.tog i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5}
+.tog.on{background:var(--green);border-color:var(--green);color:var(--cream)}
+.tog.on i{background:#7bd88f;opacity:1}
+.preview{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(231,178,60,.16);font-size:14px}
+
+/* Réservations */
+.nav button .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--cognac);color:#fff;font-size:11.5px;font-weight:700;vertical-align:1px}
+.nav button .badge:empty{display:none}
+.rfilter{display:flex;gap:6px;margin-bottom:16px}
+.rfilter button{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:500}
+.rfilter button.on{background:var(--green);border-color:var(--green);color:var(--cream)}
+.rday{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin:22px 0 10px;display:flex;justify-content:space-between}
+.rday:first-of-type{margin-top:4px}
+.resa{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;position:relative;transition:opacity .3s}
+.resa.nouvelle{border-color:rgba(184,102,42,.45);box-shadow:0 10px 30px -20px rgba(184,102,42,.6)}
+.resa.refusee{opacity:.55}
+.resa .cov{grid-row:span 2;width:58px;height:58px;border-radius:16px;background:var(--green);color:var(--cream);display:grid;place-items:center;text-align:center;line-height:1}
+.resa .cov b{font-family:var(--serif);font-weight:500;font-size:26px;display:block}
+.resa .cov small{font-size:10px;opacity:.7;letter-spacing:.06em}
+.resa .nm{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.15;padding-right:86px}
+.resa .meta{font-size:13.5px;opacity:.7}
+.resa .st{position:absolute;top:14px;right:14px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(29,55,46,.08)}
+.resa.nouvelle .st{background:var(--cognac);color:#fff}
+.resa.confirmee .st{background:#d6efd9;color:#1f5a2c}
+.resa .acts{grid-column:1/-1;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.resa .acts a,.resa .acts button{height:40px;padding:0 14px;border-radius:99px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid var(--line);background:#fff}
+.resa .acts .ok{background:var(--green);border-color:var(--green);color:var(--cream)}
+.resa .acts .no{color:var(--cognac);margin-left:auto}
+.empty{text-align:center;padding:46px 20px;border:1.5px dashed rgba(29,55,46,.22);border-radius:22px;color:rgba(29,55,46,.7)}
+.empty b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;color:var(--green);margin-bottom:6px}
+.empty .btn{margin-top:16px;height:44px}
+.rsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.rsum div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.rsum b{display:block;font-family:var(--serif);font-weight:500;font-size:28px;line-height:1}
+.rsum span{font-size:13px;color:#4d5a54}
+
+/* Barre de publication */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:rgba(244,238,227,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .45s var(--ease)}
+.bar.on{transform:none}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.bar .msg{flex:1;font-size:14px;line-height:1.25}
+.bar .msg b{display:block}
+.bar .msg small{opacity:.6}
+.toast{position:fixed;left:50%;bottom:28px;z-index:30;transform:translate(-50%,30px);opacity:0;background:var(--green);color:var(--cream);padding:14px 20px;border-radius:99px;font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);transition:all .45s var(--ease);pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast i{width:22px;height:22px;border-radius:50%;background:#7bd88f;color:var(--green);display:grid;place-items:center;font-style:normal;font-size:13px}
+.demo-note{max-width:760px;margin:16px auto 0;padding:0 16px;font-size:13.5px;color:#4d5a54}
+@media (min-width:700px){
+  .card{grid-template-columns:110px 1fr}.ph{width:110px;height:110px}
+  h2{font-size:42px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ CONNEXION ============ -->
+<section class="login" id="login" hidden>
+  <div class="login-card">
+    <img src="../assets/logo.png" alt="Le Plan B">
+    <span class="mono" style="opacity:.6">Espace propriétaire</span>
+    <h1>Bonjour,<br><em>François.</em></h1>
+    <p>Entrez votre adresse e-mail : on vous envoie un lien pour vous connecter. Pas de mot de passe à retenir.</p>
+    <form id="loginForm">
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="votre@email.fr" required>
+      <button class="btn btn-gold" type="submit">Recevoir mon lien</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+    <div class="sent" id="sent" hidden>
+      <div class="env">✉️</div>
+      <p>Lien envoyé à <b id="sentTo"></b>.<br>Ouvrez-le depuis ce téléphone : vous resterez connecté 30 jours.</p>
+      <button class="btn btn-gold" id="demoOpen" type="button" hidden>Ouvrir le lien (démo)</button>
+      <button class="btn" id="again" type="button" style="color:var(--cream);opacity:.7;height:40px">Changer d'adresse</button>
+    </div>
+    <span class="demo-tag" id="demoTag" hidden>Démo : aucun e-mail n'est réellement envoyé</span>
+  </div>
+</section>
+
+<!-- ============ ÉDITEUR ============ -->
+<div id="app" hidden>
+  <header class="top">
+    <img src="../assets/logo.png" alt="">
+    <div class="who"><b>Le Plan B</b><small id="who"></small></div>
+    <a href="../" target="_blank" rel="noopener">Voir le site ↗</a>
+    <button type="button" id="logout" aria-label="Se déconnecter">Sortir</button>
+  </header>
+  <nav class="nav" role="tablist">
+    <button type="button" class="on" data-v="resas" role="tab">Réservations<span class="badge" id="badge"></span></button>
+    <button type="button" data-v="carte" role="tab">La carte</button>
+    <button type="button" data-v="ardoise" role="tab">L'ardoise</button>
+    <button type="button" data-v="horaires" role="tab">Horaires</button>
+  </nav>
+
+  <main>
+    <section class="view on" id="v-resas">
+      <h2>Les <em>réservations</em></h2>
+      <p class="hint">Les demandes envoyées depuis le site. Rappelez le client, puis confirmez ou refusez.</p>
+      <div class="rsum" id="rsum"></div>
+      <div class="rfilter" id="rfilter"><button type="button" class="on" data-f="avenir">À venir</button><button type="button" data-f="passees">Passées</button></div>
+      <div id="rlist"></div>
+    </section>
+
+    <section class="view" id="v-carte">
+      <h2>La <em>carte</em></h2>
+      <p class="hint">Touchez un texte pour le modifier. Touchez une vignette pour prendre ou choisir une photo.</p>
+      <div class="cats" id="cats"></div>
+      <div id="items"></div>
+    </section>
+
+    <section class="view" id="v-ardoise">
+      <h2>L'<em>ardoise</em></h2>
+      <p class="hint">Les prix de la formule du midi et les suggestions du moment.</p>
+      <div class="box">
+        <h3>Formule du midi</h3>
+        <div class="prices" id="prices"></div>
+      </div>
+      <div class="box">
+        <h3>Suggestions du chef</h3>
+        <p class="hint" style="margin:0 0 12px">Affichées à côté de l'ardoise. Laissez vide pour les masquer.</p>
+        <div id="sugg"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-horaires">
+      <h2>Les <em>horaires</em></h2>
+      <p class="hint">Le site, le statut « ouvert / fermé » et le calendrier de réservation suivent ces réglages.</p>
+      <div class="box">
+        <h3>Heures de service</h3>
+        <div class="hours" id="hours"></div>
+      </div>
+      <div class="box">
+        <h3>Jours d'ouverture</h3>
+        <div class="week" id="week"></div>
+        <p class="preview" id="preview"></p>
+      </div>
+    </section>
+  </main>
+  <p class="demo-note" id="demoNote" hidden>Mode démo : les modifications sont enregistrées dans ce navigateur. Ouvrez le site dans un autre onglet, publiez, et regardez-le se mettre à jour.</p>
+</div>
+
+<div class="bar" id="bar">
+  <div class="in">
+    <div class="msg"><b id="barTitle">Modifications en cours</b><small id="barSub">Pas encore visibles sur le site</small></div>
+    <button class="btn btn-ghost" type="button" id="undo" style="height:46px;padding:0 16px">Annuler</button>
+    <button class="btn btn-green" type="button" id="publish" style="height:46px">Publier</button>
+  </div>
+</div>
+<div class="toast" id="toast"><i>✓</i><span id="toastTxt">Publié, le site est à jour</span></div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script src="../assets/content.js"></script>
+<script type="module">
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"]/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[ch]);
+const IMG = v => PLANB.img(v, '../assets/');
+const DRAFT = 'planb-draft-v1', DEMO_SESSION = 'planb-demo-session';
+const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+
+/* ------------------------------------------------------------
+   Accès aux données : Supabase en production, navigateur en démo
+   ------------------------------------------------------------ */
+let sb = null;
+if (PLANB.remote) {
+  const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+  sb = createClient(PLANB.cfg.supabaseUrl, PLANB.cfg.supabaseAnonKey, { auth: { persistSession: true, detectSessionInUrl: true } });
+}
+
+const api = {
+  async session() {
+    if (sb) { const { data } = await sb.auth.getSession(); return data.session?.user?.email || null; }
+    try { const s = JSON.parse(localStorage.getItem(DEMO_SESSION)); return s && s.exp > Date.now() ? s.email : null; } catch (e) { return null; }
+  },
+  async sendLink(email) {
+    if (sb) {
+      // shouldCreateUser:false → seules les adresses ajoutées par vous dans Supabase peuvent se connecter
+      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: false } });
+      if (error) throw error;
+    }
+  },
+  demoLogin(email) { localStorage.setItem(DEMO_SESSION, JSON.stringify({ email, exp: Date.now() + 30 * 864e5 })); },
+  async logout() { if (sb) await sb.auth.signOut(); localStorage.removeItem(DEMO_SESSION); },
+  async load() { return PLANB.remote ? PLANB.fetchRemote() : PLANB.local(); },
+  async save(data) {
+    if (sb) {
+      const { error } = await sb.from('site_content').upsert({ id: 1, data, updated_at: new Date().toISOString() });
+      if (error) throw error;
+    }
+    localStorage.setItem(PLANB.KEY, JSON.stringify(data)); // met à jour les onglets ouverts du site
+  },
+  async uploadPhoto(blob) {
+    if (sb) {
+      const path = `plats/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+      const { error } = await sb.storage.from('photos').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
+      if (error) throw error;
+      return sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
+    }
+    return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+  }
+};
+
+/* Photo du téléphone → JPEG redimensionné (léger, orientation correcte) */
+async function shrink(file, max = PLANB.remote ? 1400 : 900) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
+  const src = bmp || await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+  const k = Math.min(1, max / Math.max(src.width, src.height));
+  const c = document.createElement('canvas'); c.width = Math.round(src.width * k); c.height = Math.round(src.height * k);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  return await new Promise(r => c.toBlob(r, 'image/jpeg', .82));
+}
+
+/* ------------------------------------------------------------
+   État : version publiée + brouillon
+   ------------------------------------------------------------ */
+let published, draft, cat = 0;
+const same = () => JSON.stringify(published) === JSON.stringify(draft);
+function touch() {
+  localStorage.setItem(DRAFT, JSON.stringify(draft));
+  $('#bar').classList.toggle('on', !same());
+}
+
+/* ------------------------------------------------------------
+   Connexion
+   ------------------------------------------------------------ */
+async function boot() {
+  const email = await api.session();
+  if (!email) return showLogin();
+  $('#login').hidden = true; $('#app').hidden = false;
+  $('#who').textContent = email;
+  $('#demoNote').hidden = PLANB.remote;
+  published = await api.load();
+  try { const d = JSON.parse(localStorage.getItem(DRAFT)); draft = d && d.version ? d : PLANB.clone(published); } catch (e) { draft = PLANB.clone(published); }
+  renderAll(); touch();
+}
+function showLogin() {
+  $('#app').hidden = true; $('#login').hidden = false; $('#bar').classList.remove('on');
+  $('#demoTag').hidden = PLANB.remote;
+  $('#email').focus();
+}
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const email = $('#email').value.trim(); $('#loginErr').textContent = '';
+  try { await api.sendLink(email); }
+  catch (err) { $('#loginErr').textContent = "Cette adresse n'a pas accès à l'espace propriétaire."; return; }
+  $('#loginForm').hidden = true; $('#sent').hidden = false; $('#sentTo').textContent = email;
+  $('#demoOpen').hidden = PLANB.remote;
+};
+$('#demoOpen').onclick = () => { api.demoLogin($('#sentTo').textContent); boot(); };
+$('#again').onclick = () => { $('#sent').hidden = true; $('#loginForm').hidden = false; $('#email').select(); };
+$('#logout').onclick = async () => { await api.logout(); $('#sent').hidden = true; $('#loginForm').hidden = false; showLogin(); };
+if (sb) sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN' && $('#app').hidden) boot(); });
+
+/* ------------------------------------------------------------
+   Navigation
+   ------------------------------------------------------------ */
+$$('.nav button').forEach(b => b.onclick = () => {
+  $$('.nav button').forEach(x => x.classList.toggle('on', x === b));
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + b.dataset.v));
+  $$('.view.on textarea').forEach(autosize);
+  scrollTo({ top: 0 });
+});
+
+function renderAll() { renderCats(); renderItems(); renderArdoise(); renderHours(); loadResas(); }
+
+/* ------------------------------------------------------------
+   Réservations
+   ------------------------------------------------------------ */
+let resas = [], rf = 'avenir';
+const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const todayIso = () => isoDay(new Date());
+const resaApi = {
+  async list() {
+    if (sb) {
+      const from = new Date(); from.setDate(from.getDate() - 60);
+      const { data, error } = await sb.from('reservations').select('*').gte('date', isoDay(from)).order('date').order('created_at');
+      if (error) throw error; return data;
+    }
+    return PLANB.localResas();
+  },
+  async setStatus(id, status) {
+    if (sb) { const { error } = await sb.from('reservations').update({ status }).eq('id', id); if (error) throw error; return; }
+    const all = PLANB.localResas(); const r = all.find(x => x.id === id); if (r) r.status = status;
+    localStorage.setItem(PLANB.RKEY, JSON.stringify(all));
+  }
+};
+async function loadResas() {
+  try { resas = await resaApi.list(); } catch (e) { return; }
+  renderResas();
+}
+const dayLabel = iso => {
+  const t = todayIso(), d = new Date(iso + 'T12:00'), tm = new Date(); tm.setDate(tm.getDate() + 1);
+  if (iso === t) return "Aujourd'hui"; if (iso === isoDay(tm)) return 'Demain';
+  return d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
+};
+const ST = { nouvelle:'Nouvelle', confirmee:'Confirmée', refusee:'Refusée' };
+function renderResas() {
+  const t = todayIso();
+  const fresh = resas.filter(r => r.status === 'nouvelle' && r.date >= t).length;
+  $('#badge').textContent = fresh || '';
+  document.title = (fresh ? `(${fresh}) ` : '') + 'Espace propriétaire · Le Plan B';
+  const todays = resas.filter(r => r.date === t && r.status !== 'refusee');
+  const cv = s => todays.filter(r => r.service === s).reduce((a, r) => a + +r.covers, 0);
+  $('#rsum').innerHTML = `<div><b>${fresh}</b><span>à traiter</span></div><div><b>${cv('midi')}</b><span>couverts ce midi</span></div><div><b>${cv('soir')}</b><span>couverts ce soir</span></div>`;
+  const list = resas.filter(r => rf === 'avenir' ? r.date >= t : r.date < t)
+    .sort((a, b) => rf === 'avenir' ? (a.date + a.service).localeCompare(b.date + b.service) : (b.date + b.service).localeCompare(a.date + a.service));
+  if (!list.length) {
+    $('#rlist').innerHTML = `<div class="empty"><b>${rf === 'avenir' ? 'Aucune réservation à venir' : 'Rien ici pour le moment'}</b>Les demandes faites depuis le site apparaîtront ici automatiquement.${!PLANB.remote && rf === 'avenir' ? '<br><button type="button" class="btn btn-ghost" id="seed">Ajouter des exemples (démo)</button>' : ''}</div>`;
+    return;
+  }
+  let h = '', last = '';
+  for (const r of list) {
+    const key = r.date + r.service;
+    if (key !== last) {
+      const n = list.filter(x => x.date === r.date && x.service === r.service && x.status !== 'refusee').reduce((a, x) => a + +x.covers, 0);
+      h += `<div class="rday"><span>${esc(dayLabel(r.date))} · ${r.service}</span><span>${n} couvert${n > 1 ? 's' : ''}</span></div>`; last = key;
+    }
+    const tel = String(r.phone || '').replace(/[^\d+]/g, '');
+    const when = new Date(r.created_at).toLocaleString('fr-FR', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+    h += `<article class="resa ${r.status === 'confirmee' ? 'confirmee' : r.status === 'refusee' ? 'refusee' : 'nouvelle'}" data-id="${esc(r.id)}">
+      <div class="cov"><span><b>${+r.covers}</b><small>pers.</small></span></div>
+      <div class="nm">${esc(r.name)}</div>
+      <div class="meta">${esc(r.phone)} · demandé le ${when}</div>
+      <span class="st">${ST[r.status] || 'Nouvelle'}</span>
+      <div class="acts">
+        <a href="tel:${esc(tel)}">📞 Appeler</a>
+        ${r.status !== 'confirmee' ? '<button type="button" class="ok" data-s="confirmee">Confirmer</button>' : '<button type="button" data-s="nouvelle">Remettre à traiter</button>'}
+        ${r.status !== 'refusee' ? '<button type="button" class="no" data-s="refusee">Refuser</button>' : ''}
+      </div></article>`;
+  }
+  $('#rlist').innerHTML = h;
+}
+$('#rfilter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; rf = b.dataset.f; $$('#rfilter button').forEach(x => x.classList.toggle('on', x === b)); renderResas(); });
+$('#rlist').addEventListener('click', async e => {
+  if (e.target.id === 'seed') { seedDemo(); return; }
+  const b = e.target.closest('button[data-s]'); if (!b) return;
+  const id = b.closest('.resa').dataset.id, s = b.dataset.s;
+  if (s === 'refusee' && !confirm('Refuser cette réservation ? Pensez à prévenir le client.')) return;
+  try { await resaApi.setStatus(id, s); } catch (err) { alert("La modification n'a pas pu être enregistrée."); return; }
+  const r = resas.find(x => x.id === id); if (r) r.status = s;
+  renderResas(); if (s === 'confirmee') toast('Réservation confirmée');
+});
+function seedDemo() {
+  // Exemples fictifs pour la démonstration uniquement
+  const d = n => { const x = new Date(); x.setDate(x.getDate() + n); return isoDay(x); };
+  const now = Date.now();
+  const ex = [
+    [0, 'midi', 4, 'Exemple · Martin', '06 00 00 00 01', 'nouvelle'],
+    [0, 'midi', 2, 'Exemple · Leroy', '06 00 00 00 02', 'confirmee'],
+    [0, 'soir', 6, 'Exemple · Dubois', '06 00 00 00 03', 'nouvelle'],
+    [1, 'midi', 3, 'Exemple · Moreau', '06 00 00 00 04', 'nouvelle']
+  ].map(([n, s, c, nm, ph, st], i) => ({ id: 'ex' + now + i, date: d(n), service: s, covers: c, name: nm, phone: ph, status: st, created_at: new Date(now - (i + 1) * 36e5).toISOString() }));
+  localStorage.setItem(PLANB.RKEY, JSON.stringify(PLANB.localResas().concat(ex)));
+  loadResas();
+}
+// Nouvelles demandes : en direct (démo, même navigateur) et toutes les 30 s
+addEventListener('storage', async e => { if (e.key !== PLANB.RKEY) return; const n = resas.length; await loadResas(); if (resas.length > n) toast('Nouvelle réservation'); });
+setInterval(() => { if (!$('#app').hidden) loadResas(); }, 30000);
+addEventListener('focus', () => { if (!$('#app').hidden) loadResas(); });
+
+/* ------------------------------------------------------------
+   La carte
+   ------------------------------------------------------------ */
+function renderCats() {
+  $('#cats').innerHTML = draft.carte.map((c, i) => `<button type="button" class="${i === cat ? 'on' : ''}" data-i="${i}">${esc(c.t)}<small>${c.items.length}</small></button>`).join('');
+  $$('#cats button').forEach(b => b.onclick = () => { cat = +b.dataset.i; renderCats(); renderItems(); });
+}
+const autosize = t => { if (!t.offsetParent) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+addEventListener('resize', () => $$('.view.on textarea').forEach(autosize));
+
+function renderItems() {
+  const c = draft.carte[cat], kids = !!c.kids;
+  let h = '';
+  if (kids) h += `<div class="box"><div class="prices" style="margin:0"><label><span>Prix du menu enfant</span><div class="eur"><input data-kidp value="${esc((c.p || '').replace(/\s*€/, ''))}" inputmode="decimal"> €</div></label></div></div>`;
+  h += c.items.map((it, i) => {
+    const src = IMG(it.img);
+    return `<article class="card${kids ? ' nophoto' : ''}" data-i="${i}">
+      ${kids ? '' : `<button type="button" class="ph${src ? ' has' : ''}" data-ph aria-label="${src ? 'Changer la photo' : 'Ajouter une photo'} de ${esc(it.n)}">${src ? `<img src="${esc(src)}" alt=""><span class="edit">✎</span>` : '<span><span class="cam">📷</span>Ajouter<br>une photo</span>'}</button>`}
+      <div class="fields">
+        ${kids ? `<input class="f name" data-k="n" value="${esc(it.n)}" placeholder="Élément du menu">` : `
+        <div class="row"><textarea class="f name" data-k="n" rows="1" placeholder="Nom du plat" aria-label="Nom du plat">${esc(it.n)}</textarea><input class="f price" data-k="p" value="${esc(it.p)}" placeholder="Prix" aria-label="Prix"></div>
+        <textarea class="f desc" data-k="d" rows="1" placeholder="Description (facultatif)" aria-label="Description">${esc(it.d)}</textarea>`}
+        <div class="tools">
+          <button type="button" data-mv="-1" aria-label="Monter" ${i ? '' : 'disabled style="opacity:.3"'}>↑</button>
+          <button type="button" data-mv="1" aria-label="Descendre" ${i < c.items.length - 1 ? '' : 'disabled style="opacity:.3"'}>↓</button>
+          ${!kids && src ? '<button type="button" data-rmph>Retirer la photo</button>' : ''}
+          <button type="button" class="del" data-del aria-label="Supprimer">Supprimer</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  h += `<button type="button" class="add" id="addItem">+ Ajouter ${kids ? 'une ligne' : 'un plat'} dans « ${esc(c.t)} »</button>`;
+  $('#items').innerHTML = h;
+  $$('#items textarea').forEach(autosize);
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('textarea.name')) { e.preventDefault(); e.target.blur(); } });
+$('#items').addEventListener('input', e => {
+  const c = draft.carte[cat];
+  if (e.target.matches('[data-kidp]')) { const v = e.target.value.trim(); c.p = v ? `${v} €` : ''; return touch(); }
+  const card = e.target.closest('.card'); if (!card) return;
+  const it = c.items[+card.dataset.i], k = e.target.dataset.k;
+  if (k === 'p') { const v = e.target.value; it.p = v; } else it[k] = e.target.value;
+  if (e.target.matches('textarea')) autosize(e.target);
+  if (k === 'n') { const b = $$('#cats button')[cat]; if (b) b.firstChild.textContent = c.t; }
+  touch();
+});
+// « 8 » → « 8 € » quand on quitte le champ prix
+$('#items').addEventListener('focusout', e => {
+  if (!e.target.matches('.price')) return;
+  const card = e.target.closest('.card'), it = draft.carte[cat].items[+card.dataset.i];
+  if (/^\d+([,.]\d{1,2})?$/.test(it.p.trim())) { it.p = it.p.trim().replace('.', ',') + ' €'; e.target.value = it.p; touch(); }
+});
+$('#items').addEventListener('click', e => {
+  const c = draft.carte[cat];
+  if (e.target.id === 'addItem') {
+    c.items.push(c.kids ? { n:'' } : { n:'', d:'', p:'' }); touch(); renderCats(); renderItems();
+    const last = $$('#items .card').at(-1); last.scrollIntoView({ behavior:'smooth', block:'center' }); $('.name', last).focus();
+    return;
+  }
+  const card = e.target.closest('.card'); if (!card) return;
+  const i = +card.dataset.i, btn = e.target.closest('button'); if (!btn) return;
+  if (btn.dataset.mv) { const j = i + +btn.dataset.mv; [c.items[i], c.items[j]] = [c.items[j], c.items[i]]; touch(); renderItems(); return; }
+  if (btn.hasAttribute('data-del')) {
+    if (!confirm(`Supprimer « ${c.items[i].n || 'ce plat'} » de la carte ?`)) return;
+    c.items.splice(i, 1); touch(); renderCats(); renderItems(); return;
+  }
+  if (btn.hasAttribute('data-rmph')) { delete c.items[i].img; touch(); renderItems(); return; }
+  if (btn.hasAttribute('data-ph')) { photoTarget = { cat, i, el: btn }; $('#file').value = ''; $('#file').click(); }
+});
+
+let photoTarget = null;
+$('#file').onchange = async () => {
+  const f = $('#file').files[0]; if (!f || !photoTarget) return;
+  const { cat: ci, i, el } = photoTarget; el.classList.add('busy');
+  try {
+    const url = await api.uploadPhoto(await shrink(f));
+    draft.carte[ci].items[i].img = url; touch();
+    if (ci === cat) renderItems();
+    toast('Photo ajoutée, pensez à publier');
+  } catch (err) { el.classList.remove('busy'); alert("La photo n'a pas pu être envoyée. Réessayez."); }
+};
+
+/* ------------------------------------------------------------
+   L'ardoise
+   ------------------------------------------------------------ */
+const FORM = [['p','Plat du jour'],['ep','Entrée + plat'],['pd','Plat + dessert'],['epd','Entrée + plat + dessert'],['gourmand','Café / thé gourmand (supplément)']];
+function renderArdoise() {
+  $('#prices').innerHTML = FORM.map(([k, l]) => `<label${k === 'gourmand' ? ' style="grid-column:1/-1"' : ''}><span>${l}</span><div class="eur">${k === 'gourmand' ? '+' : ''}<input data-f="${k}" value="${esc(draft.formule[k])}" inputmode="decimal"> €</div></label>`).join('');
+  $('#sugg').innerHTML = draft.sugg.map((s, i) => `<article class="card nophoto" data-i="${i}"><div class="fields">
+      <div class="row"><textarea class="f name" data-k="n" rows="1" placeholder="Nom du plat">${esc(s.n)}</textarea><input class="f price" data-k="p" value="${esc(s.p)}" placeholder="Prix"></div>
+      <input class="f desc" data-k="d" value="${esc(s.d)}" placeholder="Accompagnement">
+      <div class="tools"><button type="button" class="del" data-del>Supprimer</button></div></div></article>`).join('')
+    + `<button type="button" class="add" id="addSugg">+ Ajouter une suggestion</button>`;
+  $$('#sugg textarea').forEach(autosize);
+}
+$('#prices').addEventListener('input', e => { draft.formule[e.target.dataset.f] = e.target.value.trim(); touch(); });
+$('#sugg').addEventListener('input', e => { const card = e.target.closest('.card'); draft.sugg[+card.dataset.i][e.target.dataset.k] = e.target.value; if (e.target.matches('textarea')) autosize(e.target); touch(); });
+$('#sugg').addEventListener('focusout', e => {
+  if (!e.target.matches('.price')) return; const s = draft.sugg[+e.target.closest('.card').dataset.i];
+  if (/^\d+([,.]\d{1,2})?$/.test(s.p.trim())) { s.p = s.p.trim().replace('.', ',') + ' €'; e.target.value = s.p; touch(); }
+});
+$('#sugg').addEventListener('click', e => {
+  if (e.target.id === 'addSugg') { draft.sugg.push({ n:'', d:'', p:'' }); touch(); renderArdoise(); $$('#sugg .name').at(-1).focus(); return; }
+  if (e.target.matches('[data-del]')) { draft.sugg.splice(+e.target.closest('.card').dataset.i, 1); touch(); renderArdoise(); }
+});
+
+/* ------------------------------------------------------------
+   Horaires
+   ------------------------------------------------------------ */
+const toT = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const toM = t => { const [h, m] = t.split(':').map(Number); return h * 60 + (m || 0); };
+function renderHours() {
+  $('#hours').innerHTML = ['midi','soir'].map(s => `<label><span>${s === 'midi' ? 'Le midi' : 'Le soir'}</span><div class="tt">
+      <input type="time" data-s="${s}" data-x="0" value="${toT(draft.service[s][0])}" aria-label="${s} : ouverture"> –
+      <input type="time" data-s="${s}" data-x="1" value="${toT(draft.service[s][1])}" aria-label="${s} : fermeture"></div></label>`).join('');
+  $('#week').innerHTML = [1,2,3,4,5,6,0].map(d => `<div class="day"><b>${DAYS[d]}</b>${['midi','soir'].map(s => {
+      const on = (draft.open[d] || []).includes(s);
+      return `<button type="button" class="tog${on ? ' on' : ''}" data-d="${d}" data-s="${s}" aria-pressed="${on}"><i></i>${s === 'midi' ? 'Midi' : 'Soir'}</button>`; }).join('')}</div>`).join('');
+  $('#preview').textContent = 'Sur le site : « ' + PLANB.closedSentence(draft.open) + ' »';
+}
+$('#hours').addEventListener('change', e => { if (!e.target.value) return; draft.service[e.target.dataset.s][+e.target.dataset.x] = toM(e.target.value); touch(); });
+$('#week').addEventListener('click', e => {
+  const b = e.target.closest('.tog'); if (!b) return;
+  const d = b.dataset.d, s = b.dataset.s, o = draft.open[d] = draft.open[d] || [];
+  draft.open[d] = o.includes(s) ? o.filter(x => x !== s) : ['midi','soir'].filter(x => x === s || o.includes(x));
+  touch(); renderHours();
+});
+
+/* ------------------------------------------------------------
+   Publier / annuler
+   ------------------------------------------------------------ */
+let tt;
+function toast(t) { $('#toastTxt').textContent = t; $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), 2600); }
+$('#publish').onclick = async () => {
+  const b = $('#publish'); b.disabled = true; b.textContent = 'Publication…';
+  try {
+    await api.save(draft); published = PLANB.clone(draft); touch();
+    toast('Publié, le site est à jour');
+  } catch (err) { alert("La publication n'a pas abouti. Vérifiez votre connexion et réessayez."); }
+  b.disabled = false; b.textContent = 'Publier';
+};
+$('#undo').onclick = () => {
+  if (!confirm('Annuler toutes les modifications non publiées ?')) return;
+  draft = PLANB.clone(published); cat = Math.min(cat, draft.carte.length - 1); touch(); renderAll();
+};
+addEventListener('beforeunload', e => { if (draft && !same()) { e.preventDefault(); e.returnValue = ''; } });
+
+boot();
+</script>
+</body>
+</html>
