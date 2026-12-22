@@ -9,7 +9,7 @@ export const ROUTE_META = {
   '/': {
     title: 'Création de site internet à Vannes — Mattéo RLT, développeur web',
     description:
-      'Développeur web freelance à Vannes : sites vitrine, e-commerce et applications web rapides et bien référencés. Site vitrine offert aux 10 premiers clients, devis sous 24 h.',
+      'Développeur web freelance à Vannes : sites vitrine, e-commerce et applications web rapides et bien référencés. Devis gratuit sous 24 h.',
     keywords:
       'création site internet Vannes, développeur web freelance, site vitrine, e-commerce, application web, référencement, Morbihan, Bretagne'
   },

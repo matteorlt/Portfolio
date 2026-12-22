@@ -103,36 +103,6 @@ const Pill = styled.span`
   }
 `;
 
-const OfferPill = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 36px;
-  padding: 0 0.6rem 0 0.35rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.85rem;
-  font-weight: 500;
-
-  strong {
-    padding: 0.22rem 0.6rem;
-    border-radius: 999px;
-    background: var(--lime);
-    color: var(--ink);
-    font-size: 0.74rem;
-    font-weight: 700;
-  }
-
-  svg {
-    transition: transform 0.3s var(--ease-out);
-  }
-
-  &:hover svg {
-    transform: translateX(3px);
-  }
-`;
-
 const Headline = styled.h1`
   font-weight: 800;
   letter-spacing: -0.06em;
@@ -219,62 +189,6 @@ const VideoWrap = styled(motion.div)`
   position: relative;
 `;
 
-const spin = keyframes`
-  to { transform: rotate(360deg); }
-`;
-
-const Sticker = styled.a`
-  position: absolute;
-  z-index: 3;
-  top: clamp(-3.2rem, -5vw, -2.4rem);
-  left: clamp(-1rem, -2vw, -0.5rem);
-  width: clamp(104px, 13vw, 138px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--lime);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 18px 40px -16px rgba(15, 15, 13, 0.55);
-  transition: transform 0.45s var(--ease-out);
-
-  svg {
-    position: absolute;
-    inset: 6px;
-    width: calc(100% - 12px);
-    height: calc(100% - 12px);
-    animation: ${spin} 16s linear infinite;
-  }
-
-  text {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    fill: var(--ink);
-  }
-
-  strong {
-    font-family: var(--font-display);
-    font-size: clamp(1.45rem, 2.6vw, 1.95rem);
-    font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 1;
-  }
-
-  &:hover {
-    transform: rotate(-8deg) scale(1.05);
-  }
-
-  @media (max-width: 959px) {
-    top: auto;
-    left: auto;
-    right: 0.75rem;
-    bottom: -2.2rem;
-  }
-`;
-
 const Facts = styled(motion.ul)`
   list-style: none;
   display: grid;
@@ -283,12 +197,18 @@ const Facts = styled(motion.ul)`
   border-top: 1px solid var(--color-line-strong);
 
   @media (min-width: 900px) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   li {
     padding: 1.35rem 1.25rem 1.6rem 0;
     border-bottom: 1px solid var(--color-line);
+
+    @media (max-width: 899px) {
+      &:last-child {
+        grid-column: 1 / -1;
+      }
+    }
 
     @media (min-width: 900px) {
       border-bottom: none;
@@ -965,7 +885,6 @@ const ContactCard = styled(motion.div)`
 const FACTS = [
   { value: '24 h', label: 'pour recevoir votre devis gratuit' },
   { value: '1', label: 'seul interlocuteur, du brief au suivi' },
-  { value: '0 €', label: 'le site vitrine pour mes 10 premiers clients' },
   { value: '5', label: 'projets en ligne, à tester juste en dessous' }
 ];
 
@@ -1094,7 +1013,7 @@ const METHOD = [
 const FAQ = [
   {
     q: 'Combien coûte un site internet ?',
-    a: 'Un site vitrine (jusqu’à 5 pages) est offert à mes 10 premiers clients, puis 50 € par an pour l’hébergement, le nom de domaine et la maintenance. Ensuite, un site vitrine démarre à 400 € HT, une application web sur-mesure à 1 000 € HT et un site e-commerce à 700 € par mois ; la maintenance coûte entre 100 et 200 € par an, et les refontes sont sur devis gratuit.'
+    a: 'Un site vitrine (jusqu’à 5 pages) démarre à 400 € HT, une application web sur-mesure à 1 000 € HT et un site e-commerce à 700 € par mois ; la maintenance coûte entre 100 et 200 € par an, et les refontes sont sur devis gratuit.'
   },
   {
     q: 'Combien de temps faut-il pour créer mon site ?',
@@ -1183,11 +1102,6 @@ const Home = () => {
               <i aria-hidden />
               Disponible pour de nouveaux projets
             </Pill>
-            <OfferPill href="#offre">
-              <strong>Offre</strong>
-              Site vitrine offert aux 10 premiers clients
-              <FiArrowUpRight aria-hidden size={14} />
-            </OfferPill>
           </HeroTop>
 
 
@@ -1228,17 +1142,6 @@ const Home = () => {
             </div>
 
             <VideoWrap initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.55, ease: EASE }}>
-              <Sticker href="#offre" aria-label="Offre de lancement : site vitrine offert aux 10 premiers clients">
-                <svg viewBox="0 0 100 100" aria-hidden>
-                  <defs>
-                    <path id="sticker-circle" d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0" />
-                  </defs>
-                  <text>
-                    <textPath href="#sticker-circle" textLength="244" lengthAdjust="spacing">Offre de lancement · site offert · </textPath>
-                  </text>
-                </svg>
-                <strong aria-hidden>0 €</strong>
-              </Sticker>
               <Showreel />
             </VideoWrap>
           </HeroGrid>

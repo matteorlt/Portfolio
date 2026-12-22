@@ -77,15 +77,6 @@ const StructuredData = () => {
               }
             })
           }))
-        },
-        makesOffer: {
-          '@type': 'Offer',
-          name: 'Offre de lancement — site vitrine offert',
-          description:
-            'Site vitrine jusqu’à 5 pages offert aux 10 premiers clients, puis 50 € par an pour l’hébergement, le nom de domaine et la maintenance.',
-          price: '0',
-          priceCurrency: 'EUR',
-          url: `${SITE_URL}/#offre`
         }
       }
     ]

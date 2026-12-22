@@ -7,7 +7,6 @@ import { trackFormEvent, trackConversion } from '../utils/analytics';
 import { sendViaEmailJs } from '../utils/emailjsSend.js';
 import {
   FiCheckCircle,
-  FiCheck,
   FiUser,
   FiMail,
   FiBriefcase,
@@ -26,7 +25,6 @@ import {
   FiZap,
   FiChevronDown,
   FiArrowUpRight,
-  FiGift,
 } from 'react-icons/fi';
 
 const OffersRoot = styled(Band)`
@@ -36,145 +34,6 @@ const OffersRoot = styled(Band)`
 const Anchor = styled.span`
   display: block;
   scroll-margin-top: var(--scroll-margin);
-`;
-
-const Launch = styled(motion.article)`
-  ${darkTokens}
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  gap: 2rem 3.5rem;
-  margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
-  padding: clamp(1.6rem, 4.5vw, 3.25rem);
-  border-radius: calc(var(--radius) + 6px);
-  background: var(--color-bg);
-  color: var(--color-text);
-  scroll-margin-top: var(--scroll-margin);
-
-  /* Halo citron discret dans l’angle. */
-  &::after {
-    content: '';
-    position: absolute;
-    right: -12%;
-    top: -40%;
-    width: 60%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(212, 255, 63, 0.18), transparent 65%);
-    pointer-events: none;
-  }
-
-  > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  @media (min-width: 900px) {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    align-items: end;
-  }
-`;
-
-const LaunchBadge = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0.8rem;
-  margin-bottom: 1.4rem;
-  border-radius: 999px;
-  background: var(--lime);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-`;
-
-const LaunchTitle = styled.h3`
-  font-size: clamp(2.2rem, 5.4vw, 4.2rem);
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 0.92;
-  margin-bottom: 1.75rem;
-`;
-
-const CardPoints = styled.ul`
-  list-style: none;
-  display: grid;
-  gap: 0.65rem 1.5rem;
-
-  @media (min-width: 640px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  li {
-    display: grid;
-    grid-template-columns: 22px 1fr;
-    gap: 0.6rem;
-    font-size: 0.95rem;
-    line-height: 1.45;
-    color: var(--color-text);
-  }
-
-  svg {
-    margin-top: 0.05rem;
-    padding: 3px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: var(--color-accent-muted);
-    color: var(--lime);
-  }
-`;
-
-const PriceBox = styled.div`
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-line);
-
-  @media (min-width: 900px) {
-    padding: 0 0 0 2.5rem;
-    border-top: none;
-    border-left: 1px solid var(--color-line);
-  }
-`;
-
-const Price = styled.p`
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.9rem;
-  margin-bottom: 0.75rem;
-
-  s {
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--color-muted);
-    text-decoration-thickness: 2px;
-  }
-
-  strong {
-    font-family: var(--font-display);
-    font-size: clamp(4.5rem, 11vw, 7.5rem);
-    font-weight: 800;
-    letter-spacing: -0.07em;
-    line-height: 0.85;
-    color: var(--lime);
-  }
-
-  span {
-    font-size: 0.95rem;
-    color: var(--color-text);
-  }
-`;
-
-const FinePrint = styled.p`
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--color-muted);
-  margin-bottom: 1.5rem;
-  max-width: 26rem;
 `;
 
 const DevisOpenButton = styled(motion.button)`
@@ -211,14 +70,6 @@ const DevisOpenButton = styled(motion.button)`
 
   &:hover::before {
     transform: translateY(0);
-  }
-`;
-
-const LaunchCta = styled(DevisOpenButton)`
-  width: 100%;
-
-  &::before {
-    background: var(--paper);
   }
 `;
 
@@ -333,20 +184,6 @@ const CardPrice = styled.p`
     font-size: 0.9rem;
     font-weight: 500;
     color: var(--color-muted);
-  }
-
-  /* Rappel de l’offre de lancement. */
-  em {
-    align-self: center;
-    margin-left: 0.3rem;
-    padding: 0.25rem 0.6rem;
-    border-radius: 999px;
-    background: var(--lime);
-    color: var(--ink);
-    font-style: normal;
-    font-size: 0.72rem;
-    font-weight: 600;
-    white-space: nowrap;
   }
 
   ${Card}:hover & strong {
@@ -737,7 +574,7 @@ const OFFER_CATEGORIES = [
     Icon: FiLayout,
     title: 'Sites vitrine',
     audience: 'Artisans, indépendants, associations et PME qui veulent être trouvés et contactés.',
-    price: { prefix: 'À partir de', amount: '400 €', suffix: 'HT', tag: '0 € pour les 10 premiers clients' },
+    price: { prefix: 'À partir de', amount: '400 €', suffix: 'HT' },
   },
   {
     id: 'sur-mesure',
@@ -769,30 +606,12 @@ const OFFER_CATEGORIES = [
   },
 ];
 
-
-/** Offre de lancement : site vitrine offert aux 10 premiers clients. */
-const LAUNCH_OFFER = {
-  id: 'offre-lancement',
-  label: 'Offre de lancement — site vitrine offert',
-  regularPrice: '400 €',
-  price: '0 €',
-  yearly: '50 € / an',
-  includes: [
-    'Jusqu’à 5 pages : accueil, services, à propos, contact…',
-    'Design sur-mesure, adapté au mobile',
-    'Formulaire de contact et mentions légales',
-    'Référencement Google de base',
-    'Mise en ligne incluse',
-  ],
-};
-
 /** Tarif lisible d’une catégorie, pour l’e-mail de demande de devis. */
 const priceLabel = (price) =>
   price ? [price.prefix, price.amount, price.suffix].filter(Boolean).join(' ') : 'Sur devis personnalisé';
 
 const NEED_OPTIONS = [
   { value: '', label: 'Indifférent / à définir ensemble' },
-  { value: LAUNCH_OFFER.id, label: LAUNCH_OFFER.label },
   ...OFFER_CATEGORIES.map((c) => ({ value: c.id, label: c.title })),
   { value: 'autre', label: 'Autre besoin (précisez dans le message)' },
 ];
@@ -1022,12 +841,8 @@ const OffersSection = () => {
           message: formData.message.trim(),
           package_id: formData.needType || '',
           package_title: resolveNeedLabel(),
-          package_price:
-            formData.needType === LAUNCH_OFFER.id
-              ? `${LAUNCH_OFFER.price} au lieu de ${LAUNCH_OFFER.regularPrice}, puis ${LAUNCH_OFFER.yearly}`
-              : priceLabel(OFFER_CATEGORIES.find((c) => c.id === formData.needType)?.price),
-          package_period:
-            formData.needType === LAUNCH_OFFER.id ? 'Abonnement annuel sans engagement' : 'Selon périmètre (à préciser)',
+          package_price: priceLabel(OFFER_CATEGORIES.find((c) => c.id === formData.needType)?.price),
+          package_period: 'Selon périmètre (à préciser)',
           package_features: `Besoin indiqué : ${resolveNeedLabel()}. Estimation et planification après échange sur le périmètre fonctionnel et la stack.`,
           budget: 'Non communiqué sur le formulaire — devis sur mesure',
           timestamp: quoteTs,
@@ -1117,39 +932,6 @@ const OffersSection = () => {
           </SectionLead>
         </SectionHead>
 
-        <Launch id="offre" {...reveal} aria-labelledby="offre-title">
-          <div>
-            <LaunchBadge>
-              <FiGift aria-hidden size={14} />
-              Offre de lancement — 10 premiers clients
-            </LaunchBadge>
-            <LaunchTitle id="offre-title">Votre site vitrine, offert.</LaunchTitle>
-            <CardPoints>
-              {LAUNCH_OFFER.includes.map((pt) => (
-                <li key={pt}>
-                  <FiCheck aria-hidden strokeWidth={3} />
-                  {pt}
-                </li>
-              ))}
-            </CardPoints>
-          </div>
-          <PriceBox>
-            <Price>
-              <s aria-label={`Prix habituel ${LAUNCH_OFFER.regularPrice}`}>{LAUNCH_OFFER.regularPrice}</s>
-              <strong>{LAUNCH_OFFER.price}</strong>
-              <span>de création</span>
-            </Price>
-            <FinePrint>
-              Puis {LAUNCH_OFFER.yearly} pour l’hébergement, le nom de domaine et la maintenance. Sans engagement :
-              sans renouvellement, le site est mis hors ligne.
-            </FinePrint>
-            <LaunchCta type="button" onClick={(e) => openDevis(e.currentTarget, LAUNCH_OFFER.id)} whileTap={{ scale: 0.98 }}>
-              <FiZap size={18} strokeWidth={2.25} aria-hidden />
-              Profiter de l’offre
-            </LaunchCta>
-          </PriceBox>
-        </Launch>
-
         <CardsGrid>
           {OFFER_CATEGORIES.map(({ id, Icon, title, audience, price }, i) => (
             <Card key={id} {...revealDelay(0.05 * (i % 3))}>
@@ -1165,7 +947,6 @@ const OffersSection = () => {
                 {price.prefix ? <small>{price.prefix}</small> : null}
                 <strong>{price.amount}</strong>
                 {price.suffix ? <span>{price.suffix}</span> : null}
-                {price.tag ? <em>{price.tag}</em> : null}
               </CardPrice>
               <CardCta type="button" onClick={(e) => openDevis(e.currentTarget, id)}>
                 <span>
